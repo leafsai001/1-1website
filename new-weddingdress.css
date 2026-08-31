@@ -1,0 +1,1349 @@
+/* =========================================================
+   NEW ARRIVALS / 最新婚紗禮服
+   story11.tw
+
+   - 獨立檔案，不影響 header / footer
+   - 版型以照片為主，文字退為標示
+   - 手機優先，斷點 700px / 1000px
+   - 無 !important
+   - 色彩沿用站內 :root 變數，並附 fallback
+   ========================================================= */
+
+
+/* =========================================================
+   Local Tokens
+========================================================= */
+
+.new-arrivals {
+  --na-ink:        var(--color-ink, #302a26);
+  --na-ink-soft:   var(--color-ink-soft, #4a423b);
+  --na-muted:      var(--color-muted, #766b62);
+  --na-gold:       var(--color-gold, #a4856d);
+  --na-ivory:      var(--color-ivory, #f6f1ea);
+  --na-cream:      var(--color-cream, #eee5da);
+  --na-white:      #ffffff;
+  --na-line:       rgba(48, 42, 38, 0.16);
+  --na-line-soft:  rgba(48, 42, 38, 0.08);
+  --na-fill:       #e8dfd6;
+
+  --na-serif:
+    "Noto Serif TC",
+    "PingFang TC",
+    "Microsoft JhengHei",
+    serif;
+
+  --na-sans:
+    "Noto Sans TC",
+    "PingFang TC",
+    "Microsoft JhengHei",
+    system-ui,
+    sans-serif;
+
+  /* 版心 */
+  --na-page: min(100%, 1380px);
+
+  /* 左右留白（手機） */
+  --na-gutter: 16px;
+
+  /* 卡片圖比例 */
+  --na-ratio: 3 / 4;
+
+  /* 固定 header 的高度，站內已定義 */
+  --na-header: var(--header-height, 86px);
+
+  display: block;
+
+  color: var(--na-ink);
+
+  font-family: var(--na-sans);
+}
+
+.new-arrivals *,
+.new-arrivals *::before,
+.new-arrivals *::after {
+  box-sizing: border-box;
+}
+
+:where(.new-arrivals img) {
+  display: block;
+  max-width: 100%;
+}
+
+:where(.new-arrivals a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* =========================================================
+   共用小元件
+========================================================= */
+
+.new-arrivals-eyebrow {
+  margin: 0 0 14px;
+
+  color: var(--na-gold);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  line-height: 1.4;
+  letter-spacing: 0.28em;
+}
+
+
+/* =========================================================
+   01 / HERO
+   半屏大圖
+========================================================= */
+
+.new-arrivals-hero {
+  position: relative;
+
+  display: flex;
+  align-items: flex-end;
+
+  width: 100%;
+  height: 62svh;
+  min-height: 460px;
+
+  padding: 0 var(--na-gutter);
+
+  overflow: hidden;
+
+  background: var(--na-fill);
+}
+
+.new-arrivals-hero-media {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+
+  overflow: hidden;
+}
+
+.new-arrivals-hero-media img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 23%;
+}
+
+
+/* 上下都要壓：底部給標題，頂部給 header 白字 */
+
+.new-arrivals-hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.38),
+      rgba(0, 0, 0, 0.18) 38%,
+      rgba(0, 0, 0, 0.14)
+    );
+
+  pointer-events: none;
+}
+
+.new-arrivals-hero-inner {
+  position: relative;
+  z-index: 2;
+
+  width: var(--na-page);
+
+  margin: 0 auto;
+
+  padding-bottom: clamp(38px, 9vw, 62px);
+
+  color: var(--na-white);
+}
+
+
+/* ---------- 麵包屑 ---------- */
+
+.new-arrivals-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 26px;
+
+  color: rgba(255, 255, 255, 0.68);
+
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.new-arrivals-breadcrumb a {
+  padding-bottom: 2px;
+
+  border-bottom: 1px solid transparent;
+
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.new-arrivals-breadcrumb a:hover {
+  color: var(--na-white);
+  border-bottom-color: rgba(255, 255, 255, 0.7);
+}
+
+.new-arrivals-breadcrumb span[aria-current] {
+  color: var(--na-white);
+}
+
+
+/* ---------- 標題 ---------- */
+
+.new-arrivals-hero .new-arrivals-eyebrow {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.new-arrivals-heading {
+  margin: 0;
+
+  color: var(--na-white);
+
+  font-family: var(--na-serif);
+
+  font-size: clamp(42px, 12vw, 58px);
+  font-weight: 300;
+
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+}
+
+.new-arrivals-hero-text {
+  max-width: 520px;
+
+  margin: 18px 0 0;
+
+  color: rgba(255, 255, 255, 0.82);
+
+  font-size: 12px;
+
+  line-height: 2;
+  letter-spacing: 0.04em;
+}
+
+
+/* =========================================================
+   02 / CATALOG
+========================================================= */
+
+.new-arrivals-catalog {
+  padding:
+    36px
+    var(--na-gutter)
+    64px;
+
+  background: var(--na-white);
+}
+
+.new-arrivals-catalog-inner {
+  width: var(--na-page);
+  margin: 0 auto;
+}
+
+
+/* ---------- 篩選 ---------- */
+
+.new-arrivals-filter-input {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+}
+
+.new-arrivals-filter {
+  display: flex;
+
+  gap: 24px;
+
+  width: calc(100% + var(--na-gutter));
+
+  margin-right: calc(var(--na-gutter) * -1);
+  margin-bottom: 24px;
+
+  padding-bottom: 12px;
+
+  overflow-x: auto;
+
+  border-bottom: 1px solid var(--na-line);
+
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.new-arrivals-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.new-arrivals-filter-label {
+  position: relative;
+
+  flex: 0 0 auto;
+
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+
+  padding-bottom: 12px;
+
+  color: rgba(48, 42, 38, 0.45);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  letter-spacing: 0.1em;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  scroll-snap-align: start;
+
+  transition: color 0.3s ease;
+}
+
+.new-arrivals-filter-label span {
+  color: var(--na-gold);
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+}
+
+.new-arrivals-filter-label::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+
+  width: 100%;
+  height: 1px;
+
+  background: var(--na-ink);
+
+  transform: scaleX(0);
+  transform-origin: right center;
+
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.new-arrivals-filter-label:hover {
+  color: var(--na-ink);
+}
+
+
+/* 選取狀態 */
+
+#na-all:checked      ~ .new-arrivals-filter .new-arrivals-filter-label[for="na-all"],
+#na-bridal:checked   ~ .new-arrivals-filter .new-arrivals-filter-label[for="na-bridal"],
+#na-couture:checked  ~ .new-arrivals-filter .new-arrivals-filter-label[for="na-couture"],
+#na-evening:checked  ~ .new-arrivals-filter .new-arrivals-filter-label[for="na-evening"] {
+  color: var(--na-ink);
+}
+
+#na-all:checked      ~ .new-arrivals-filter .new-arrivals-filter-label[for="na-all"]::after,
+#na-bridal:checked   ~ .new-arrivals-filter .new-arrivals-filter-label[for="na-bridal"]::after,
+#na-couture:checked  ~ .new-arrivals-filter .new-arrivals-filter-label[for="na-couture"]::after,
+#na-evening:checked  ~ .new-arrivals-filter .new-arrivals-filter-label[for="na-evening"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+
+/* 鍵盤焦點 */
+
+#na-all:focus-visible      ~ .new-arrivals-filter .new-arrivals-filter-label[for="na-all"],
+#na-bridal:focus-visible   ~ .new-arrivals-filter .new-arrivals-filter-label[for="na-bridal"],
+#na-couture:focus-visible  ~ .new-arrivals-filter .new-arrivals-filter-label[for="na-couture"],
+#na-evening:focus-visible  ~ .new-arrivals-filter .new-arrivals-filter-label[for="na-evening"] {
+  outline: 1px solid var(--na-gold);
+  outline-offset: 5px;
+}
+
+
+/* 篩選結果 */
+
+#na-bridal:checked  ~ .new-arrivals-grid > .new-arrivals-gown:not(.is-bridal),
+#na-couture:checked ~ .new-arrivals-grid > .new-arrivals-gown:not(.is-couture),
+#na-evening:checked ~ .new-arrivals-grid > .new-arrivals-gown:not(.is-evening) {
+  display: none;
+}
+
+
+/* ---------- 網格 ---------- */
+
+.new-arrivals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 26px 10px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.new-arrivals-gown {
+  min-width: 0;
+}
+
+.new-arrivals-gown-link {
+  display: block;
+
+  width: 100%;
+}
+
+.new-arrivals-gown-link:focus-visible {
+  outline: 1px solid var(--na-gold);
+  outline-offset: 6px;
+}
+
+
+/* ---------- 卡片圖 ---------- */
+
+.new-arrivals-gown-media {
+  position: relative;
+
+  width: 100%;
+
+  margin: 0;
+
+  overflow: hidden;
+
+  background: var(--na-fill);
+
+  aspect-ratio: var(--na-ratio);
+}
+
+.new-arrivals-gown-media img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center top;
+
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.new-arrivals-gown-link:hover .new-arrivals-gown-media img {
+  transform: scale(1.035);
+}
+
+
+/* 第二張照片（背面 / 細節），HTML 加上才生效 */
+
+.new-arrivals-gown-alt {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.new-arrivals-gown-link:hover .new-arrivals-gown-alt,
+.new-arrivals-gown-link:focus-visible .new-arrivals-gown-alt {
+  opacity: 1;
+}
+
+
+/* ---------- 標籤 ---------- */
+
+.new-arrivals-gown-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  z-index: 2;
+
+  padding: 6px 10px;
+
+  background: var(--na-ink);
+
+  color: var(--na-white);
+
+  font-size: 7px;
+  font-weight: 700;
+
+  line-height: 1;
+  letter-spacing: 0.22em;
+}
+
+
+/* ---------- 卡片文字 ---------- */
+
+.new-arrivals-gown-meta {
+  padding-top: 11px;
+}
+
+.new-arrivals-gown-name {
+  margin: 0;
+
+  color: var(--na-ink);
+
+  font-family: var(--na-serif);
+
+  font-size: 16px;
+  font-weight: 400;
+
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+
+.new-arrivals-gown-spec {
+  margin: 5px 0 0;
+
+  color: var(--na-muted);
+
+  font-size: 10px;
+
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+}
+
+
+/* =========================================================
+   SPLIT / 白紗 × 晚禮服
+   可拖曳比較
+========================================================= */
+
+.new-arrivals-split {
+  width: 100%;
+
+ padding: 0 0 14px;
+
+  background: var(--na-ink);
+}
+
+.new-arrivals-split-frame {
+  --na-split: 50%;
+
+  display: none;
+
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background: var(--na-fill);
+
+  aspect-ratio: 4 / 5;
+
+  touch-action: pan-y;
+}
+
+
+/* ---------- Mobile / 切換圖片 ---------- */
+
+.new-arrivals-split-mobile {
+  width: 100%;
+}
+
+.new-arrivals-split-tabs {
+  display: flex;
+
+  width: 100%;
+}
+
+.new-arrivals-split-tabs button {
+  flex: 1 1 50%;
+
+  padding: 16px 0;
+
+  border: 0;
+  border-bottom: 1px solid rgba(246, 241, 234, 0.28);
+
+  background: transparent;
+
+  color: rgba(246, 241, 234, 0.55);
+
+  font-family: var(--na-sans);
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.new-arrivals-split-tabs button.is-active {
+  border-bottom-color: var(--na-ivory);
+
+  color: var(--na-ivory);
+}
+
+.new-arrivals-split-stage {
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background: var(--na-fill);
+
+  aspect-ratio: 1 / 1;
+}
+
+.new-arrivals-split-stage img {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  opacity: 0;
+
+  transition: opacity 0.45s ease;
+}
+
+.new-arrivals-split-stage img.is-active {
+  opacity: 1;
+}
+
+
+/* ---------- 圖層 ---------- */
+
+.new-arrivals-split-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.new-arrivals-split-layer img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+
+/* 上層只露出 --na-split 的寬度
+   用 clip-path 而不是 width，
+   圖才不會被壓扁 */
+
+.new-arrivals-split-layer.is-clipped {
+  clip-path:
+    inset(0 calc(100% - var(--na-split)) 0 0);
+}
+.new-arrivals-split-layer.is-clipped img {
+  object-position: center 17%;
+}
+
+/* ---------- 標籤 ---------- */
+
+.new-arrivals-split-label {
+  position: absolute;
+  bottom: 20px;
+
+  z-index: 3;
+
+  margin: 0;
+
+  color: var(--na-ivory);
+
+  font-family: var(--na-serif);
+
+  font-size: 17px;
+  font-weight: 400;
+
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+
+  pointer-events: none;
+}
+
+.new-arrivals-split-label span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: rgba(246, 241, 234, 0.72);
+
+  font-family: var(--na-sans);
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+}
+
+.new-arrivals-split-label.is-left {
+  left: var(--na-gutter);
+}
+
+.new-arrivals-split-label.is-right {
+  right: var(--na-gutter);
+  text-align: right;
+}
+
+
+/* ---------- 分隔線與把手 ---------- */
+
+.new-arrivals-split-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--na-split);
+
+  z-index: 4;
+
+  width: 1px;
+
+  background: rgba(246, 241, 234, 0.85);
+
+  transform: translateX(-0.5px);
+
+  pointer-events: none;
+}
+
+.new-arrivals-split-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+
+  color: var(--na-ink);
+
+  background: rgba(246, 241, 234, 0.94);
+
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+}
+
+
+/* ---------- 控制項 ---------- */
+
+.new-arrivals-split-range {
+  position: absolute;
+  inset: 0;
+
+  z-index: 5;
+
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+
+  appearance: none;
+
+  background: transparent;
+
+  cursor: ew-resize;
+}
+
+.new-arrivals-split-range::-webkit-slider-thumb {
+  appearance: none;
+
+  width: 46px;
+  height: 46px;
+
+  background: transparent;
+
+  cursor: ew-resize;
+}
+
+.new-arrivals-split-range::-moz-range-thumb {
+  width: 46px;
+  height: 46px;
+
+  border: 0;
+
+  background: transparent;
+
+  cursor: ew-resize;
+}
+
+.new-arrivals-split-range:focus-visible {
+  outline: 1px solid var(--na-gold);
+  outline-offset: -3px;
+}
+
+
+/* ---------- 下方連結 ---------- */
+
+.new-arrivals-split-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+
+  width: var(--na-page);
+
+  margin: 0 auto;
+
+  padding: 14px var(--na-gutter) 0;
+}
+
+.new-arrivals-split-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+
+  padding-bottom: 8px;
+
+  border-bottom: 1px solid rgba(246, 241, 234, 0.38);
+
+  color: var(--na-ivory);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  line-height: 1;
+  letter-spacing: 0.2em;
+
+  transition:
+    gap 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
+}
+
+.new-arrivals-split-links a span {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.new-arrivals-split-links a:hover {
+  gap: 20px;
+  color: var(--na-gold);
+}
+
+
+/* =========================================================
+   Tablet　≥ 700px
+========================================================= */
+
+@media (min-width: 700px) {
+
+  .new-arrivals-split-frame {
+    display: block;
+    aspect-ratio: 16 / 12;
+  }
+
+  .new-arrivals-split-mobile {
+    display: none;
+  }
+
+  .new-arrivals-split-label {
+    bottom: 30px;
+
+    font-size: 22px;
+  }
+
+  .new-arrivals-split-handle {
+    width: 54px;
+    height: 54px;
+  }
+
+  .new-arrivals-split-links {
+    padding-top: 28px;
+  }
+
+}
+
+
+/* =========================================================
+   Desktop　≥ 1000px
+========================================================= */
+
+@media (min-width: 1000px) {
+
+  .new-arrivals-split-frame {
+    max-height: 760px;
+  }
+
+  .new-arrivals-split-label {
+    bottom: 40px;
+
+    font-size: 27px;
+  }
+
+}
+
+
+/* =========================================================
+   04 / FEATURE
+========================================================= */
+
+.new-arrivals-feature {
+  padding:
+    64px
+    var(--na-gutter)
+    72px;
+
+  background: var(--na-cream);
+}
+
+.new-arrivals-feature-inner {
+  width: var(--na-page);
+  margin: 0 auto;
+}
+
+
+/* ---------- 圖組 ---------- */
+
+.new-arrivals-feature-main {
+  width: 100%;
+
+  margin: 0;
+
+  overflow: hidden;
+
+  background: var(--na-fill);
+
+  aspect-ratio: var(--na-ratio);
+}
+
+.new-arrivals-feature-main img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center top;
+}
+
+.new-arrivals-feature-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+
+  margin-top: 10px;
+}
+
+.new-arrivals-feature-detail figure {
+  margin: 0;
+
+  overflow: hidden;
+
+  background: var(--na-fill);
+
+  aspect-ratio: 1 / 1;
+}
+
+.new-arrivals-feature-detail img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+
+/* ---------- 文字 ---------- */
+
+.new-arrivals-feature-copy {
+  margin-top: 34px;
+}
+
+.new-arrivals-feature-title {
+  margin: 0;
+
+  color: var(--na-ink);
+
+  font-family: var(--na-serif);
+
+  font-size: clamp(34px, 9vw, 44px);
+  font-weight: 300;
+
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+
+.new-arrivals-feature-text {
+  max-width: 440px;
+
+  margin: 20px 0 0;
+
+  color: var(--na-muted);
+
+  font-size: 12px;
+
+  line-height: 2.1;
+  letter-spacing: 0.04em;
+}
+
+.new-arrivals-spec-list {
+  margin: 28px 0 0;
+  padding: 0;
+
+  border-top: 1px solid var(--na-line);
+}
+
+.new-arrivals-spec-group {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+
+  gap: 12px;
+
+  padding: 11px 0;
+
+  border-bottom: 1px solid var(--na-line-soft);
+}
+
+.new-arrivals-spec-list dt {
+  color: var(--na-gold);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  line-height: 1.9;
+  letter-spacing: 0.18em;
+}
+
+.new-arrivals-spec-list dd {
+  margin: 0;
+
+  color: var(--na-ink-soft);
+
+  font-size: 12px;
+
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+}
+
+.new-arrivals-feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+
+  margin-top: 28px;
+  padding-bottom: 9px;
+
+  border-bottom: 1px solid rgba(48, 42, 38, 0.42);
+
+  color: var(--na-ink);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  line-height: 1;
+  letter-spacing: 0.2em;
+
+  transition:
+    gap 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
+}
+
+.new-arrivals-feature-link span {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.new-arrivals-feature-link:hover {
+  gap: 22px;
+  color: var(--na-gold);
+}
+
+
+/* =========================================================
+   05 / INVITE
+========================================================= */
+
+.new-arrivals-invite {
+  padding:
+    68px
+    var(--na-gutter)
+    80px;
+
+  border-top: 1px solid var(--na-line);
+  background: #e7ddd2;
+}
+
+.new-arrivals-invite-inner {
+  width: var(--na-page);
+  max-width: 700px;
+
+  margin: 0 auto;
+}
+
+.new-arrivals-invite-title {
+  margin: 0;
+
+  color: var(--na-ink);
+
+  font-family: var(--na-serif);
+
+  font-size: clamp(30px, 8vw, 40px);
+  font-weight: 300;
+
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+}
+
+.new-arrivals-invite-text {
+  margin: 18px 0 0;
+
+  color: var(--na-muted);
+
+  font-size: 12px;
+
+  line-height: 2.1;
+  letter-spacing: 0.04em;
+}
+
+.new-arrivals-invite-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 54px;
+
+  margin-top: 30px;
+  padding: 0 32px;
+
+  border: 1px solid var(--na-ink);
+
+  background: var(--na-ink);
+
+  color: var(--na-white);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.new-arrivals-invite-link span {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.new-arrivals-invite-link:hover {
+  background: var(--na-gold);
+  border-color: var(--na-gold);
+}
+
+
+/* =========================================================
+   Tablet　≥ 700px
+========================================================= */
+
+@media (min-width: 700px) {
+
+  .new-arrivals {
+    --na-gutter: 4vw;
+  }
+
+
+  /* Head */
+
+  .new-arrivals-hero {
+    padding-top: calc(var(--na-header) + 56px);
+    padding-bottom: 42px;
+  }
+
+  .new-arrivals-heading {
+    font-size: clamp(56px, 7vw, 72px);
+  }
+
+  .new-arrivals-hero-text {
+    font-size: 13px;
+  }
+
+
+  /* Catalog */
+
+  .new-arrivals-catalog {
+    padding-top: 46px;
+    padding-bottom: 88px;
+  }
+
+  .new-arrivals-filter {
+    width: 100%;
+
+    margin-right: 0;
+    margin-bottom: 34px;
+
+    gap: 36px;
+  }
+
+  .new-arrivals-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 34px 14px;
+  }
+
+  .new-arrivals-gown-meta {
+    padding-top: 14px;
+  }
+
+  .new-arrivals-gown-name {
+    font-size: 19px;
+  }
+
+  .new-arrivals-gown-spec {
+    font-size: 11px;
+  }
+
+
+  /* Feature */
+
+  .new-arrivals-feature {
+    padding-top: 88px;
+    padding-bottom: 96px;
+  }
+
+  .new-arrivals-feature-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+
+    align-items: center;
+
+    gap: 48px;
+  }
+
+  .new-arrivals-feature-detail {
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .new-arrivals-feature-copy {
+    margin-top: 0;
+  }
+
+  .new-arrivals-feature-title {
+    font-size: clamp(38px, 4.6vw, 50px);
+  }
+
+
+  /* Invite */
+
+  .new-arrivals-invite {
+    padding-top: 92px;
+    padding-bottom: 104px;
+  }
+
+}
+
+
+/* =========================================================
+   Desktop　≥ 1000px
+========================================================= */
+
+@media (min-width: 1000px) {
+
+  /* Head */
+
+  .new-arrivals-hero {
+    padding-top: calc(var(--na-header) + 72px);
+    padding-bottom: 52px;
+  }
+
+  .new-arrivals-heading {
+    font-size: clamp(68px, 5.6vw, 86px);
+  }
+
+
+  /* Catalog */
+
+  .new-arrivals-catalog {
+    padding-top: 56px;
+    padding-bottom: 120px;
+  }
+
+  .new-arrivals-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 44px 18px;
+  }
+
+  .new-arrivals-gown-name {
+    font-size: 21px;
+  }
+
+
+  /* Feature */
+
+  .new-arrivals-feature {
+    padding-top: 110px;
+    padding-bottom: 130px;
+  }
+
+  .new-arrivals-feature-inner {
+    gap: clamp(60px, 7vw, 110px);
+  }
+
+  .new-arrivals-feature-title {
+    font-size: clamp(48px, 4vw, 62px);
+  }
+
+  .new-arrivals-feature-text {
+    font-size: 13px;
+  }
+
+
+  /* Invite */
+
+  .new-arrivals-invite {
+    padding-top: 120px;
+    padding-bottom: 140px;
+  }
+
+  .new-arrivals-invite-title {
+    font-size: clamp(42px, 3.4vw, 52px);
+  }
+
+}
+
+
+/* =========================================================
+   Reduced Motion
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .new-arrivals-gown-media img,
+  .new-arrivals-gown-alt,
+  .new-arrivals-filter-label,
+  .new-arrivals-filter-label::after,
+  .new-arrivals-feature-link,
+  .new-arrivals-invite-link,
+  .new-arrivals-breadcrumb a {
+    transition-duration: 0.01ms;
+  }
+
+}

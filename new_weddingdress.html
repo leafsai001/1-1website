@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="1+1手工婚紗禮服系列｜探索經典白紗、晚禮服與手工訂製婚紗。從婚紗輪廓、材質到細節工藝，探索 1+1 最新禮服作品，找到最適合自己的婚紗。"
+  >
+  <meta
+    name="keywords"
+    content="1+1手工婚紗, 婚紗, 婚紗禮服, 白紗, 晚禮服, 手工婚紗, 婚紗訂製, 婚紗試穿"
+  >
+  <meta
+    property="og:title"
+    content="禮服系列｜1+1手工婚紗"
+  >
+
+  <meta
+    property="og:description"
+    content="探索 1+1 手工婚紗禮服系列，從經典白紗、晚禮服到手工訂製，感受不同婚紗輪廓與工藝細節。"
+  >
+
+  <meta
+    property="og:type"
+    content="website"
+  >
+
+  <meta
+    property="og:site_name"
+    content="1+1 Love Story"
+  >
+
+  <meta
+    property="og:image"
+    content="https://www.story11.tw/img/photo/dress/banner.jpg"
+  >
+
+  <meta
+    property="og:image:alt"
+    content="1+1手工婚紗禮服系列"
+  >
+
+  <title>
+    禮服系列｜白紗・晚禮服・手工訂製｜1+1手工婚紗
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="styles-no9-style.css"
+  >
+  <link rel="stylesheet" href="new-weddingdress.css">
+
+</head>
+
+<body class="new-weddingdress-page">
+
+  <a class="skip-link" href="#main">
+    跳到主要內容
+  </a>
+
+  <!-- =========================================================
+       Header
+  ========================================================== -->
+  <header class="site-header" data-header>
+    <div class="header-inner">
+
+      <a
+        class="brand"
+        href="./index.html"
+        aria-label="1+1手工婚紗首頁"
+      >
+        <img
+            class="brand-logo"
+            src="./assets/logo.png"
+            alt="1+1 Love Story 手工婚紗"
+        >
+      </a>
+
+      <nav
+        class="site-nav"
+        aria-label="主要選單"
+        data-nav
+      >
+        <a href="./brand-story.html">品牌故事</a>
+        <a href="#">最新婚紗禮服</a>
+        <a href="./wedding-collection.html">婚紗系列</a>
+        <a href="./rental-plans.html">訂製服務</a>
+        <a href="./Evening-collection.html">禮服系列</a>
+        <a href="#journal">婚紗誌</a>
+        <a
+          class="nav-reserve"
+          href="#reservation"
+        >
+          預約試穿
+        </a>
+      </nav>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="開啟選單"
+        aria-expanded="false"
+        data-nav-toggle
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </header>
+
+
+<!-- =========================================================
+     NEW ARRIVALS / 最新婚紗禮服
+     貼在 header 之後、footer 之前
+
+     <head> 內加入：
+     <link rel="stylesheet" href="./css/new-bridal.css">
+
+     篩選為純 CSS，不需要 JS
+     ========================================================= -->
+
+<main id="main" class="new-arrivals">
+
+  <!-- =====================================================
+       01 / PAGE HEAD
+  ====================================================== -->
+
+  <section class="new-arrivals-hero">
+
+    <div class="new-arrivals-hero-media">
+      <img
+        src="./img/NW-BANNER1.png"
+        alt="1+1 Love Story 2026 最新婚紗禮服"
+        width="1920" height="1080"
+        fetchpriority="high" decoding="async">
+    </div>
+
+    <div class="new-arrivals-hero-overlay" aria-hidden="true"></div>
+
+    <div class="new-arrivals-hero-inner">
+
+      <nav class="new-arrivals-breadcrumb" aria-label="頁面路徑">
+        <a href="./index.html">首頁</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">最新婚紗禮服</span>
+      </nav>
+
+      <p class="new-arrivals-eyebrow">NEW ARRIVAL / 2026</p>
+
+      <h1 class="new-arrivals-heading">最新婚紗禮服</h1>
+
+      <p class="new-arrivals-hero-text">
+        本季最新到店的婚紗與禮服，點選任一件即可安排試穿。
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       02 / CATALOG
+       篩選 + 網格
+  ====================================================== -->
+
+  <section class="new-arrivals-catalog">
+    <div class="new-arrivals-catalog-inner">
+
+      <!-- 篩選控制項（視覺隱藏，可鍵盤操作） -->
+      <input class="new-arrivals-filter-input" type="radio" name="na-filter" id="na-all" checked>
+      <input class="new-arrivals-filter-input" type="radio" name="na-filter" id="na-bridal">
+      <input class="new-arrivals-filter-input" type="radio" name="na-filter" id="na-couture">
+      <input class="new-arrivals-filter-input" type="radio" name="na-filter" id="na-evening">
+
+      <div class="new-arrivals-filter" role="group" aria-label="款式分類">
+        <label class="new-arrivals-filter-label" for="na-all">全部<span>08</span></label>
+        <label class="new-arrivals-filter-label" for="na-bridal">白紗<span>04</span></label>
+        <label class="new-arrivals-filter-label" for="na-couture">高訂婚紗<span>02</span></label>
+        <label class="new-arrivals-filter-label" for="na-evening">晚禮服<span>02</span></label>
+      </div>
+
+      <ul class="new-arrivals-grid">
+
+        <!-- 01 -->
+        <li class="new-arrivals-gown is-bridal">
+          <a class="new-arrivals-gown-link" href="./index.html#reservation">
+            <figure class="new-arrivals-gown-media">
+              <img
+                src="./img/S-KOS2330.png"
+                alt="手工白紗　立體蕾絲 A-Line 婚紗"
+                width="900" height="1200"
+                loading="lazy" decoding="async">
+
+              <!--
+                有第二張照片（背面 / 細節）時打開這行，
+                hover 會淡入：
+                <img class="new-arrivals-gown-alt" src="./img/S-KOS2330-b.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              -->
+
+              <figcaption class="new-arrivals-gown-tag">NEW</figcaption>
+            </figure>
+            <div class="new-arrivals-gown-meta">
+              <h2 class="new-arrivals-gown-name">手工白紗</h2>
+              <p class="new-arrivals-gown-spec">A-Line ‧ 立體蕾絲</p>
+            </div>
+          </a>
+        </li>
+
+        <!-- 02 -->
+        <li class="new-arrivals-gown is-couture">
+          <a class="new-arrivals-gown-link" href="./index.html#reservation">
+            <figure class="new-arrivals-gown-media">
+              <img
+                src="./img/S-KOS2369.png"
+                alt="璀璨高訂婚紗　手縫珠飾魚尾婚紗"
+                width="900" height="1200"
+                loading="lazy" decoding="async">
+              <figcaption class="new-arrivals-gown-tag">NEW</figcaption>
+            </figure>
+            <div class="new-arrivals-gown-meta">
+              <h2 class="new-arrivals-gown-name">璀璨高訂婚紗</h2>
+              <p class="new-arrivals-gown-spec">魚尾 ‧ 手縫珠飾</p>
+            </div>
+          </a>
+        </li>
+
+        <!-- 03 -->
+        <li class="new-arrivals-gown is-bridal">
+          <a class="new-arrivals-gown-link" href="./index.html#reservation">
+            <figure class="new-arrivals-gown-media">
+              <img
+                src="./img/S-KOS1075.png"
+                alt="經典白紗　多層薄紗蓬裙婚紗"
+                width="900" height="1200"
+                loading="lazy" decoding="async">
+            </figure>
+            <div class="new-arrivals-gown-meta">
+              <h2 class="new-arrivals-gown-name">經典白紗</h2>
+              <p class="new-arrivals-gown-spec">蓬裙 ‧ 多層薄紗</p>
+            </div>
+          </a>
+        </li>
+
+        <!-- 04 -->
+        <li class="new-arrivals-gown is-bridal">
+          <a class="new-arrivals-gown-link" href="./index.html#reservation">
+            <figure class="new-arrivals-gown-media">
+              <img
+                src="./img/EG-KOS1304.png"
+                alt="浪漫婚紗　法式蕾絲修身婚紗"
+                width="900" height="1200"
+                loading="lazy" decoding="async">
+            </figure>
+            <div class="new-arrivals-gown-meta">
+              <h2 class="new-arrivals-gown-name">浪漫婚紗</h2>
+              <p class="new-arrivals-gown-spec">修身 A-Line ‧ 法式蕾絲</p>
+            </div>
+          </a>
+        </li>
+
+        <!-- 05 -->
+        <li class="new-arrivals-gown is-evening">
+          <a class="new-arrivals-gown-link" href="./index.html#reservation">
+            <figure class="new-arrivals-gown-media">
+              <img
+                src="./img/EG-KOS1347.jpg"
+                alt="晚宴禮服　亮面緞修身長禮服"
+                width="900" height="1200"
+                loading="lazy" decoding="async">
+            </figure>
+            <div class="new-arrivals-gown-meta">
+              <h2 class="new-arrivals-gown-name">晚宴禮服</h2>
+              <p class="new-arrivals-gown-spec">修身直筒 ‧ 亮面緞</p>
+            </div>
+          </a>
+        </li>
+
+        <!-- 06 -->
+        <li class="new-arrivals-gown is-bridal">
+          <a class="new-arrivals-gown-link" href="./index.html#reservation">
+            <figure class="new-arrivals-gown-media">
+              <img
+                src="./img/ROMANTIC.png"
+                alt="浪漫唯美婚紗　柔紗蕾絲婚紗"
+                width="900" height="1200"
+                loading="lazy" decoding="async">
+            </figure>
+            <div class="new-arrivals-gown-meta">
+              <h2 class="new-arrivals-gown-name">浪漫唯美婚紗</h2>
+              <p class="new-arrivals-gown-spec">傘裙 ‧ 柔紗蕾絲</p>
+            </div>
+          </a>
+        </li>
+
+        <!-- 07 -->
+        <li class="new-arrivals-gown is-couture">
+          <a class="new-arrivals-gown-link" href="./index.html#reservation">
+            <figure class="new-arrivals-gown-media">
+              <img
+                src="./img/MINIMAL.png"
+                alt="簡約高訂婚紗　俐落剪裁緞面婚紗"
+                width="900" height="1200"
+                loading="lazy" decoding="async">
+            </figure>
+            <div class="new-arrivals-gown-meta">
+              <h2 class="new-arrivals-gown-name">簡約高訂婚紗</h2>
+              <p class="new-arrivals-gown-spec">直筒 ‧ 重磅緞面</p>
+            </div>
+          </a>
+        </li>
+
+        <!-- 08 -->
+        <li class="new-arrivals-gown is-evening">
+          <a class="new-arrivals-gown-link" href="./index.html#reservation">
+            <figure class="new-arrivals-gown-media">
+              <img
+                src="./img/FASHION.png"
+                alt="個性時尚禮服　不對稱立體剪裁禮服"
+                width="900" height="1200"
+                loading="lazy" decoding="async">
+            </figure>
+            <div class="new-arrivals-gown-meta">
+              <h2 class="new-arrivals-gown-name">個性時尚禮服</h2>
+              <p class="new-arrivals-gown-spec">不對稱 ‧ 立體結構</p>
+            </div>
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       03 / BANNER
+       滿版大圖，打斷網格節奏
+  ====================================================== -->
+
+  <!-- =====================================================
+     SPLIT / 白紗 × 晚禮服
+     可拖曳比較，需搭配頁尾的小段 JS
+====================================================== -->
+
+<section class="new-arrivals-split" aria-label="白紗與晚禮服">
+
+  <div class="new-arrivals-split-frame">
+
+    <!-- 底層：晚禮服 -->
+    <div class="new-arrivals-split-layer">
+      <img
+        src="./img/NW-BANNER.png"
+        alt="1+1 Love Story 晚禮服"
+        width="1600" height="900"
+        loading="lazy" decoding="async">
+    </div>
+
+    <!-- 上層：白紗，由 --na-split 裁切 -->
+    <div class="new-arrivals-split-layer is-clipped">
+      <img
+        src="./img/NW-BANNER0.png"
+        alt="1+1 Love Story 經典白紗"
+        width="1600" height="900"
+        loading="lazy" decoding="async">
+    </div>
+
+    <p class="new-arrivals-split-label is-left">
+      <span>01 / BRIDAL</span>
+      白紗
+    </p>
+
+    <p class="new-arrivals-split-label is-right">
+      <span>02 / EVENING</span>
+      晚禮服
+    </p>
+
+    <div class="new-arrivals-split-divider" aria-hidden="true">
+      <span class="new-arrivals-split-handle">
+        <svg viewBox="0 0 24 12" width="22" height="11">
+          <path d="M9 1 3 6l6 5M15 1l6 5-6 5"
+                fill="none" stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </div>
+
+    <input
+      class="new-arrivals-split-range"
+      type="range"
+      min="0" max="100" value="50" step="0.1"
+      aria-label="拖曳比較白紗與晚禮服">
+
+  </div>
+
+  <!-- 手機版：切換圖片 -->
+  <div class="new-arrivals-split-mobile" data-split-mobile>
+
+    <div class="new-arrivals-split-tabs" role="tablist" aria-label="白紗與晚禮服切換">
+      <button type="button" class="is-active" data-split-tab="bridal" role="tab" aria-selected="true">白紗</button>
+      <button type="button" data-split-tab="evening" role="tab" aria-selected="false">晚禮服</button>
+    </div>
+
+    <div class="new-arrivals-split-stage">
+      <img
+        class="is-active"
+        data-split-panel="bridal"
+        src="./img/53e071ca-c607-446d-bccd-4d7968fcafb2.png"
+        alt="1+1 Love Story 白紗系列"
+        width="1254" height="1254"
+        loading="lazy" decoding="async">
+      <img
+        data-split-panel="evening"
+        src="./img/e9059559-0d8c-4779-9b80-7c8f1700764d.png"
+        alt="1+1 Love Story 晚禮服系列"
+        width="1254" height="1254"
+        loading="lazy" decoding="async">
+    </div>
+
+  </div>
+
+  <div class="new-arrivals-split-links">
+    <a href="./wedding-collection.html">
+      婚紗系列 <span aria-hidden="true">↗</span>
+    </a>
+    <a href="./Evening-collection.html">
+      禮服系列 <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+</section>
+
+
+  <!-- =====================================================
+       04 / FEATURE
+       本季主打：大圖 + 兩張細節
+  ====================================================== -->
+
+  <section class="new-arrivals-feature">
+    <div class="new-arrivals-feature-inner">
+
+      <div class="new-arrivals-feature-gallery">
+
+        <figure class="new-arrivals-feature-main">
+          <img
+            src="./img/SKOS2361.jpg"
+            alt="本季主打　手工訂製婚紗"
+            width="1200" height="1600"
+            loading="lazy" decoding="async">
+        </figure>
+
+        <div class="new-arrivals-feature-detail">
+          <figure>
+            <img
+              src="./img/01.png"
+              alt="立體蕾絲細節"
+              width="800" height="800"
+              loading="lazy" decoding="async">
+          </figure>
+          <figure>
+            <img
+              src="./img/02.png"
+              alt="裙襬與拖尾細節"
+              width="800" height="800"
+              loading="lazy" decoding="async">
+          </figure>
+        </div>
+
+      </div>
+
+      <div class="new-arrivals-feature-copy">
+        <p class="new-arrivals-eyebrow">SEASON FOCUS</p>
+        <h2 class="new-arrivals-feature-title">本季主打<br>手工訂製</h2>
+        <p class="new-arrivals-feature-text">
+          立體蕾絲手工排列於柔緞之上，
+          從腰線緩緩展開的輪廓，
+          走動時會留下很輕的層次。
+        </p>
+
+        <dl class="new-arrivals-spec-list">
+          <div class="new-arrivals-spec-group">
+            <dt>裙型</dt>
+            <dd>A-Line</dd>
+          </div>
+          <div class="new-arrivals-spec-group">
+            <dt>面料</dt>
+            <dd>立體蕾絲 × 絲柔緞</dd>
+          </div>
+          <div class="new-arrivals-spec-group">
+            <dt>領口</dt>
+            <dd>一字領</dd>
+          </div>
+        </dl>
+
+        <a class="new-arrivals-feature-link" href="./index.html#reservation">
+          預約試穿這件
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       05 / INVITE
+  ====================================================== -->
+
+  <section class="new-arrivals-invite">
+    <div class="new-arrivals-invite-inner">
+      <p class="new-arrivals-eyebrow">PRIVATE FITTING</p>
+      <h2 class="new-arrivals-invite-title">最新款式採預約制試穿</h2>
+      <p class="new-arrivals-invite-text">
+        新品到店數量有限，建議提前預約。
+      </p>
+      <a class="new-arrivals-invite-link" href="./index.html#reservation">
+        預約專屬試穿
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+  <!-- =========================================================
+       Footer
+  ========================================================== -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand-block">
+        <img class="brand-logo" src="./assets/logo.png" alt="1+1 Love Story 手工婚紗">
+        <div class="footer-about"><h2>1+1 手工婚紗</h2><p>每位新娘都很向往擁有一件只屬於自己的命定婚紗。1+1 婚紗工作室提供 VIP 規格的婚紗訂製與禮服出租服務。</p></div>
+      </div>
+      <div class="footer-links">
+        <a href="./brand-story.html">品牌故事</a>
+        <a href="./new_weddingdress.html">最新婚紗禮服</a>
+        <a href="./wedding-collection.html">婚紗系列</a>
+        <a href="./rental-plans.html">訂製服務</a>
+        <a href="./Evening-collection.html">禮服系列</a>
+        <a href="./index.html#reservation">預約試穿</a>
+      </div>
+      <div class="footer-locations"><h2>服務據點</h2><address><p><span>台北店</span>台北市中華路一段59號7F-1</p><p><span>桃園店</span>桃園市中壢區中北路二段445號8樓</p><p><span>新竹店</span>新竹市經國路二段100號6樓</p><p><span>台南店</span>台南市永康區中華路425號15樓</p><p><span>高雄店</span>高雄市三民區博愛一路30號六樓之一</p></address></div>
+      <div class="footer-contact"><h2>聯絡我們</h2><p>營業時間：星期一～星期日</p><p>服務時段：13:00-21:00</p><p>聯絡客服：<a href="tel:0958629583">0958-629-583</a></p><p>Email：<a href="mailto:service@story11.tw">service@story11.tw</a></p><p>Line ID：@Lovestory11</p></div>
+    </div>
+    <div class="footer-bottom">© 1+1 Love Story Bridal Studio. All Rights Reserved.</div>
+  </footer>
+
+
+  <script src="script-no9-style.js"></script>
+
+</body>
+</html>

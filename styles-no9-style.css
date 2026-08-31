@@ -1,8 +1,16 @@
 /* =========================================================
    1+1 LOVE STORY
    Bridal Website / Editorial Style
-   ========================================================= */
+   Cleaned / consolidated version
+   =========================================================
 
+   Notes:
+   - Legacy .collection-editorial styles removed.
+   - New Bridal image heights consolidated.
+   - Selected Gowns selectors aligned with current HTML.
+   - Gown Series vertical video layout retained.
+   - No !important added.
+   ========================================================= */
 
 /* =========================================================
    Root
@@ -28,8 +36,9 @@
   --shadow-soft: 0 20px 60px rgba(23, 19, 15, 0.1);
 
   --font-serif:
-    "Cormorant Garamond",
     "Noto Serif TC",
+    "Source Han Serif TC",
+    "Cormorant Garamond",
     "PingFang TC",
     "Microsoft JhengHei",
     serif;
@@ -61,7 +70,6 @@
   --easing-in-out: cubic-bezier(0.22, 1, 0.36, 1);
   --easing-ease: ease;
 }
-
 
 /* =========================================================
    Reset
@@ -817,12 +825,7 @@ fieldset {
   position: relative;
 
   width: 100%;
-
-  /*
-   * 不再使用 aspect-ratio
-   * 讓 Grid 控制兩張圖片的共同高度
-   */
-  height: clamp(520px, 52vw, 760px);
+  height: 100%;
 
   margin: 0;
 
@@ -831,10 +834,6 @@ fieldset {
   background: #e8dfd5;
 }
 
-
-.new-bridal-card:not(.new-bridal-card-large) figure {
-  aspect-ratio: 380 / 500;
-}
 .new-bridal-card img {
   display: block;
 
@@ -849,21 +848,8 @@ fieldset {
     filter 0.6s ease;
 }
 .new-bridal-card:hover img {
-  transform: scale(1.025);
-
-  filter: brightness(0.97);
-}
-.new-bridal-card-large {
-  min-height: 760px;
-}
-
-.new-bridal-card:not(.new-bridal-card-large) {
-  min-height: 560px;
-}
-
-.new-bridal-card:hover img {
-  transform: scale(1.04);
-  filter: brightness(0.92);
+  transform: scale(1.035);
+  filter: brightness(0.95);
 }
 
 .new-bridal-card::after {
@@ -932,117 +918,526 @@ fieldset {
   letter-spacing: 0.2em;
 }
 
+.new-bridal-rail-wrap {
+  position: relative;
+  width: calc(100% + 64px);
+  margin-left: -32px;
+  margin-top: clamp(48px, 6vw, 78px);
+}
+
+.new-bridal-rail {
+  display: flex;
+  align-items: center;
+  gap: 2%;
+  padding: 56px 0 64px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  cursor: grab;
+  scrollbar-width: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.new-bridal-rail-spacer {
+  flex: 0 0 34%;
+}
+
+.new-bridal-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(23, 19, 15, 0.16);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%);
+  box-shadow: 0 12px 28px rgba(23, 19, 15, 0.14);
+  transition: opacity 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.new-bridal-rail-wrap:hover .new-bridal-arrow,
+.new-bridal-arrow:focus-visible {
+  opacity: 1;
+}
+
+.new-bridal-arrow:hover,
+.new-bridal-arrow:focus-visible {
+  border-color: var(--color-gold);
+  background: var(--color-white);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.new-bridal-arrow-prev { left: 24px; }
+.new-bridal-arrow-next { right: 24px; }
+
+@media (max-width: 900px) {
+  .new-bridal-arrow {
+    opacity: 1;
+  }
+}
+
+.new-bridal-rail::-webkit-scrollbar { display: none; }
+.new-bridal-rail.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+
+.new-bridal-rail img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.new-bridal-rail .new-bridal-card {
+  flex: 0 0 32%;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  scroll-snap-align: center;
+  cursor: pointer;
+  opacity: 0.55;
+  -webkit-user-drag: none;
+  transform: scale(0.82);
+  transition: transform 0.5s var(--easing-in-out), opacity 0.5s ease, box-shadow 0.5s ease;
+}
+
+.new-bridal-rail .new-bridal-card.is-current {
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+  transform: scale(1.15);
+  box-shadow: 0 30px 60px rgba(23, 19, 15, 0.24);
+}
+
+.new-bridal-rail .new-bridal-card figure { height: 100%; }
+.new-bridal-rail .new-bridal-card img { object-position: center center; }
+.new-bridal-rail .new-bridal-card::after {
+  background: linear-gradient(to top, rgba(14, 12, 10, 0.78), transparent 58%);
+}
+
+.new-bridal-rail-meta {
+  display: flex;
+  justify-content: center;
+  min-height: 20px;
+}
+
+.new-bridal-dots { display: flex; align-items: center; gap: 8px; }
+.new-bridal-dots button {
+  width: 5px;
+  height: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-muted);
+  opacity: 0.5;
+  cursor: pointer;
+}
+.new-bridal-dots button.is-active { width: 20px; border-radius: 5px; background: var(--color-gold); opacity: 1; }
+
+@media (max-width: 700px) {
+  .new-bridal-rail-wrap {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .new-bridal-rail {
+    gap: 0;
+  }
+
+  .new-bridal-rail-spacer {
+    flex-basis: 0%;
+  }
+
+  .new-bridal-rail .new-bridal-card {
+    flex-basis: 100%;
+    padding-inline: 16px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .new-bridal-rail .new-bridal-card.is-current {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
 
 /* =========================================================
-   Collection
+   Bridal Collection
+   婚紗系列輪播
 ========================================================= */
 
-.collection-section {
-  background: var(--color-white);
+.bridal-collection-section {
+  padding: clamp(100px, 11vw, 170px) 5vw;
+  background: #f5f0e9;
+  color: #302a26;
 }
 
-.collection-editorial {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+
+/* =========================================================
+   Intro
+========================================================= */
+
+.bridal-collection-intro {
+  max-width: 720px;
+  margin: 0 auto clamp(55px, 7vw, 90px);
+  text-align: center;
 }
 
-.collection-editorial-card {
+.bridal-collection-eyebrow {
+  margin: 0 0 18px;
+  color: #a4856d;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.28em;
+}
+
+.bridal-collection-intro h2 {
+  margin: 0;
+  color: #302a26;
+  font-family:
+    "Noto Serif TC",
+    "PingFang TC",
+    "Microsoft JhengHei",
+    serif;
+  font-size: clamp(48px, 6vw, 78px);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+}
+
+.bridal-collection-description {
+  max-width: 560px;
+  margin: 28px auto 0;
+  color: #766b62;
+  font-size: 12px;
+  line-height: 2.15;
+  letter-spacing: 0.04em;
+}
+
+
+/* =========================================================
+   Slider
+========================================================= */
+
+.bridal-collection-slider {
   position: relative;
-  display: block;
-  min-height: 560px;
+  width: min(1180px, 100%);
+  height: clamp(560px, 68vw, 760px);
+  margin: 0 auto;
   overflow: hidden;
-  background: var(--color-ivory);
+  background: #e8dfd6;
 }
 
-.collection-editorial-card-main {
-  grid-column: 1 / -1;
-  min-height: clamp(620px, 68vw, 820px);
+
+/* =========================================================
+   Slide
+========================================================= */
+
+.bridal-collection-slide {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  overflow: hidden;
+
+  opacity: 0;
+  visibility: hidden;
+
+  color: inherit;
+  text-decoration: none;
+
+  transition:
+    opacity 1s ease,
+    visibility 1s ease;
 }
 
-.collection-editorial-card figure {
+.bridal-collection-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+
+/* =========================================================
+   Media
+========================================================= */
+
+.bridal-collection-media {
   position: absolute;
   inset: 0;
   margin: 0;
   overflow: hidden;
 }
 
-.collection-editorial-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-
-  transition:
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.5s ease;
-}
-
-.collection-editorial-card:hover img {
-  transform: scale(1.035);
-  filter: brightness(0.94);
-}
-
-.collection-editorial-card::after {
-  content: "";
+.bridal-collection-media::after {
   position: absolute;
   inset: 0;
+
+  content: "";
 
   background:
     linear-gradient(
       to top,
-      rgba(0, 0, 0, 0.68),
-      rgba(0, 0, 0, 0.08) 55%,
+      rgba(0, 0, 0, 0.62),
+      rgba(0, 0, 0, 0.12) 52%,
       rgba(0, 0, 0, 0)
     );
 
   pointer-events: none;
 }
 
-.collection-editorial-caption {
-  position: absolute;
-  left: clamp(24px, 3vw, 42px);
-  right: clamp(24px, 3vw, 42px);
-  bottom: clamp(24px, 3vw, 38px);
+.bridal-collection-media img {
+  display: block;
 
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  background: #e8dfd6;
+
+  transform: scale(1.015);
+
+  transition:
+    transform 5.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bridal-collection-slide.is-active
+.bridal-collection-media img {
+  transform: scale(1);
+}
+
+
+/* =========================================================
+   Caption
+========================================================= */
+
+.bridal-collection-caption {
+  position: absolute;
+  left: clamp(28px, 5vw, 70px);
+  bottom: clamp(35px, 5vw, 65px);
   z-index: 2;
 }
 
-.collection-editorial-caption span {
+.bridal-collection-caption span {
   display: block;
+  margin-bottom: 13px;
 
-  color: rgba(255, 255, 255, 0.74);
+  color: rgba(255, 255, 255, 0.78);
 
-  font-size: 9px;
+  font-size: 8px;
   font-weight: 700;
 
-  letter-spacing: 0.22em;
+  line-height: 1.4;
+
+  letter-spacing: 0.23em;
 }
 
-.collection-editorial-caption h3 {
-  margin: 9px 0 0;
+.bridal-collection-caption h3 {
+  margin: 0;
 
-  color: var(--color-white);
+  color: #fff;
 
-  font-family: var(--font-serif);
+  font-family:
+    "Noto Serif TC",
+    "PingFang TC",
+    "Microsoft JhengHei",
+    serif;
 
-  font-size: clamp(34px, 4vw, 58px);
+  font-size: clamp(38px, 5vw, 68px);
 
-  font-weight: 500;
+  font-weight: 300;
 
+  line-height: 1.1;
+
+  letter-spacing: 0.06em;
+}
+
+.bridal-collection-caption p {
+  margin: 13px 0 0;
+
+  color: rgba(255, 255, 255, 0.72);
+
+  font-size: 8px;
+
+  line-height: 1.4;
+
+  letter-spacing: 0.2em;
+}
+
+
+/* =========================================================
+   Progress
+========================================================= */
+
+.bridal-collection-progress {
+  position: absolute;
+
+  right: clamp(28px, 5vw, 70px);
+  bottom: clamp(38px, 5vw, 65px);
+
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: rgba(255, 255, 255, 0.86);
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+}
+
+.bridal-collection-progress-line {
+  width: 38px;
+  height: 1px;
+
+  background: rgba(255, 255, 255, 0.65);
+}
+
+
+/* =========================================================
+   Controls
+========================================================= */
+
+.bridal-collection-controls {
+  position: absolute;
+
+  top: 50%;
+  right: clamp(22px, 3vw, 42px);
+
+  z-index: 4;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  transform: translateY(-50%);
+}
+
+.bridal-collection-control {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+
+  background: rgba(255, 255, 255, 0.08);
+
+  color: #fff;
+
+  font-size: 17px;
   line-height: 1;
-  letter-spacing: -0.02em;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(8px);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
 }
 
-.collection-editorial-caption p {
-  margin: 11px 0 0;
-
-  color: rgba(255, 255, 255, 0.7);
-
-  font-size: 9px;
-  letter-spacing: 0.19em;
+.bridal-collection-control:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.75);
 }
 
+.bridal-collection-control:active {
+  transform: scale(0.94);
+}
+
+
+/* =========================================================
+   Tablet
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .bridal-collection-slider {
+    height: 680px;
+  }
+
+}
+
+
+/* =========================================================
+   Mobile
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .bridal-collection-section {
+    padding: 85px 20px;
+  }
+
+  .bridal-collection-intro {
+    margin-bottom: 45px;
+  }
+
+  .bridal-collection-intro h2 {
+    font-size: 44px;
+  }
+
+  .bridal-collection-description {
+    margin-top: 22px;
+    font-size: 11px;
+    line-height: 2;
+  }
+
+  .bridal-collection-slider {
+    height: 620px;
+  }
+
+  .bridal-collection-caption {
+    left: 22px;
+    bottom: 28px;
+  }
+
+  .bridal-collection-caption span {
+    font-size: 7px;
+  }
+
+  .bridal-collection-caption h3 {
+    font-size: 34px;
+  }
+
+  .bridal-collection-caption p {
+    font-size: 7px;
+  }
+
+  .bridal-collection-progress {
+    right: 22px;
+    bottom: 30px;
+  }
+
+  .bridal-collection-controls {
+    right: 14px;
+  }
+
+  .bridal-collection-control {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
+
+}
 
 /* =========================================================
    Bridal Style / Editorial Lookbook
@@ -1181,7 +1576,7 @@ fieldset {
   display: grid;
 
   grid-template-columns:
-    minmax(0, 1.75fr)
+    minmax(0, 0.65fr)
     minmax(300px, 0.65fr);
 
   align-items: stretch;
@@ -1191,29 +1586,25 @@ fieldset {
   background: transparent;
 }
 
+.style-panel.is-reversed .style-panel-image {
+  order: 2;
+}
+
+.style-panel.is-reversed .style-panel-copy {
+  order: 1;
+  padding-right: clamp(38px, 5vw, 74px);
+  padding-left: 0;
+}
+
+.style-panel.is-reversed .style-panel-copy::before {
+  right: clamp(38px, 5vw, 74px);
+  left: auto;
+}
+
 .style-panel[hidden] {
   display: none;
 }
 
-/* ---------------------------------------------------------
-   Caption
---------------------------------------------------------- */
-
-.work > span {
-  position: absolute;
-
-  left: clamp(20px, 2.5vw, 34px);
-  bottom: clamp(20px, 2.5vw, 34px);
-
-  z-index: 2;
-
-  color: rgba(255, 255, 255, 0.9);
-
-  font-size: 9px;
-  font-weight: 700;
-
-  letter-spacing: 0.22em;
-}
 /* ---------- Main Image ---------- */
 
 .style-panel-image {
@@ -1638,22 +2029,22 @@ fieldset {
    Grid Position
 --------------------------------------------------------- */
 
-.work-featured {
+.work-tall {
   grid-column: 1;
   grid-row: 1;
 }
 
-.work-secondary {
+.work-wide {
   grid-column: 2;
   grid-row: 1;
 }
 
-.work-detail:nth-of-type(3) {
+.work-standard:nth-of-type(3) {
   grid-column: 1;
   grid-row: 2;
 }
 
-.work-detail:nth-of-type(4) {
+.work-standard:nth-of-type(4) {
   grid-column: 2;
   grid-row: 2;
 }
@@ -1697,14 +2088,14 @@ fieldset {
     gap: 14px;
   }
 
-  .work-featured,
-  .work-secondary {
+  .work-tall,
+  .work-wide {
     grid-column: auto;
     grid-row: 1;
   }
 
-  .work-detail:nth-of-type(3),
-  .work-detail:nth-of-type(4) {
+  .work-standard:nth-of-type(3),
+  .work-standard:nth-of-type(4) {
     grid-column: auto;
     grid-row: 2;
   }
@@ -1736,10 +2127,9 @@ fieldset {
     gap: 14px;
   }
 
-  .work-featured,
-  .work-secondary,
-  .work-detail:nth-of-type(3),
-  .work-detail:nth-of-type(4) {
+  .work-tall,
+  .work-wide,
+  .work-standard {
     grid-column: auto;
     grid-row: auto;
 
@@ -1777,9 +2167,7 @@ fieldset {
 
   display: grid;
 
-  grid-template-columns:
-    minmax(0, 0.82fr)
-    minmax(0, 1.18fr);
+  grid-template-columns: 1.4fr 1.2fr;
 
   align-items: stretch;
 
@@ -1881,7 +2269,7 @@ fieldset {
   margin: 0;
 
   color: var(--color-muted);
-
+  white-space: nowrap;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -1889,7 +2277,7 @@ fieldset {
 .bespoke-visual {
   position: relative;
 
-  min-height: 760px;
+  min-height: 700px;
 
   overflow: hidden;
 
@@ -1899,13 +2287,11 @@ fieldset {
 .bespoke-visual img {
   width: 100%;
   height: 100%;
-
+ 
   object-fit: cover;
 
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-
 
 
 /* =========================================================
@@ -2818,40 +3204,413 @@ body.is-locked {
   transform: translateY(0);
 }
 
+/* =========================================================
+   Brand Story
+========================================================= */
 
+.brand-story-page {
+  overflow: hidden;
+  background: var(--color-white);
+}
 
+.brand-story-hero {
+  position: relative;
+  min-height: min(780px, 88svh);
+  overflow: hidden;
+  background: var(--color-black);
+  color: var(--color-white);
+}
 
-.collection-section-label {
+.brand-story-hero > img,
+.brand-story-hero-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brand-story-hero > img {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.9;
+}
+
+.brand-story-hero-overlay {
+  background: linear-gradient(90deg, rgba(14, 12, 10, 0.72), rgba(14, 12, 10, 0.12) 72%), linear-gradient(0deg, rgba(14, 12, 10, 0.35), transparent 45%);
+}
+
+.brand-story-hero-copy {
+  position: relative;
+  z-index: 1;
   display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-bottom: 35px;
-  color: #a68b75;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: var(--page-width);
+  min-height: inherit;
+  margin-inline: auto;
+  padding: 150px 0 110px;
 }
 
-.collection-section-label span {
-  font-size: 9px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.18em;
-}
-
-.collection-section-label p {
-  margin: 0;
-  font-size: 9px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.18em;
-}
-
-.collection-section-label::after {
-  width: 42px;
-  height: 1px;
+.brand-story-hero-copy::before {
   content: "";
-  background: rgba(48, 42, 38, 0.2);
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1px;
+  height: 92px;
+  background: var(--color-gold-light);
+  opacity: 0.8;
 }
 
+.brand-story-hero-copy h1,
+.brand-story-intro h2,
+.brand-story-feature-copy h2,
+.brand-story-origin-copy h2,
+.brand-story-craft-copy h2,
+.brand-story-services h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
 
+.brand-story-hero-copy h1 {
+  max-width: 760px;
+  font-size: clamp(46px, 6.5vw, 92px);
+}
+
+.brand-story-hero-copy h1 em,
+.brand-story-intro h2 em,
+.brand-story-feature-copy h2 em,
+.brand-story-origin-copy h2 em,
+.brand-story-craft-copy h2 em,
+.brand-story-services h2 em {
+  color: var(--color-gold-light);
+  font-style: normal;
+}
+
+.brand-story-hero-copy > p:last-child {
+  margin: 24px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+.brand-story-intro,
+.brand-story-origin,
+.brand-story-services {
+  width: var(--page-width);
+  margin-inline: auto;
+}
+
+.brand-story-intro {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(48px, 10vw, 160px);
+  align-items: start;
+  border-top: 1px solid var(--color-line);
+}
+
+.brand-story-intro h2,
+.brand-story-origin-copy h2,
+.brand-story-services h2 {
+  font-size: clamp(40px, 5vw, 70px);
+}
+
+.brand-story-intro-copy {
+  max-width: 620px;
+  padding-top: 44px;
+  padding-left: clamp(24px, 4vw, 56px);
+  border-left: 1px solid var(--color-gold-light);
+}
+
+.brand-story-intro-copy p,
+.brand-story-feature-copy > p,
+.brand-story-origin-copy > p,
+.brand-story-craft-copy > p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 2;
+}
+
+.brand-story-intro-copy p + p,
+.brand-story-origin-copy p + p,
+.brand-story-craft-copy p + p {
+  margin-top: 22px;
+}
+
+.brand-story-intro-copy .brand-story-lead {
+  color: var(--color-ink-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.55;
+}
+
+.brand-story-feature,
+.brand-story-craft {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+  min-height: 680px;
+  background: var(--color-ivory);
+}
+
+.brand-story-feature-image,
+.brand-story-craft-image {
+  min-height: 680px;
+  overflow: hidden;
+}
+
+.brand-story-feature-image img,
+.brand-story-craft-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.88);
+  transition: transform 0.9s var(--easing-in-out), filter 0.9s ease;
+}
+
+.brand-story-feature:hover .brand-story-feature-image img {
+  filter: saturate(1);
+  transform: scale(1.025);
+}
+
+.brand-story-scroll-frame {
+  position: relative;
+  align-self: start;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.brand-story-scroll-image {
+  height: 100% !important;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: none;
+  transition: filter 0.9s ease !important;
+}
+
+.brand-story-feature-copy,
+.brand-story-craft-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px clamp(40px, 8vw, 130px);
+}
+
+.brand-story-feature-copy h2,
+.brand-story-craft-copy h2 {
+  margin-bottom: 32px;
+  color: var(--color-ink);
+  font-size: clamp(38px, 4.3vw, 62px);
+}
+
+.brand-story-mark {
+  margin-top: 42px;
+  color: var(--color-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+}
+
+.brand-story-origin {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(460px, 1.2fr);
+  gap: clamp(48px, 8vw, 120px);
+  align-items: center;
+}
+
+.brand-story-origin-copy {
+  max-width: 560px;
+}
+
+.brand-story-origin-image {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.brand-story-origin-image figure {
+  aspect-ratio: 0.76;
+  overflow: hidden;
+}
+
+.brand-story-origin-image figure:last-child {
+  margin-top: 72px;
+}
+
+.brand-story-origin-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-story-craft {
+  grid-template-columns: minmax(360px, 0.92fr) minmax(0, 1.08fr);
+  background: var(--color-cream);
+}
+
+.brand-story-craft-copy {
+  order: -1;
+}
+
+.brand-story-services {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(48px, 10vw, 160px);
+  align-items: start;
+}
+
+.brand-story-service-list {
+  border-top: 1px solid var(--color-line);
+}
+
+.brand-story-service-list p {
+  display: grid;
+  grid-template-columns: 44px minmax(150px, 0.8fr) minmax(180px, 1fr);
+  gap: 18px;
+  align-items: center;
+  min-height: 86px;
+  margin: 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.brand-story-service-list strong {
+  color: var(--color-gold);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.brand-story-service-list span {
+  color: var(--color-ink-soft);
+  font-family: var(--font-serif);
+  font-size: 21px;
+}
+
+.brand-story-service-list small {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.brand-story-services .text-link {
+  grid-column: 2;
+  margin-top: 30px;
+  justify-self: start;
+}
+
+.brand-story-service-list p {
+  transition: padding-left 0.3s ease, background-color 0.3s ease;
+}
+
+.brand-story-service-list p:hover {
+  padding-left: 12px;
+  background: rgba(246, 241, 234, 0.6);
+}
+
+@media (max-width: 900px) {
+  .brand-story-intro,
+  .brand-story-origin,
+  .brand-story-services {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .brand-story-intro-copy {
+    padding-top: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .brand-story-feature,
+  .brand-story-craft {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .brand-story-feature-image,
+  .brand-story-craft-image {
+    min-height: 560px;
+  }
+
+  .brand-story-craft-copy {
+    order: 0;
+  }
+
+  .brand-story-services .text-link {
+    grid-column: auto;
+    margin-top: 0;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 620px) {
+  .brand-story-hero {
+    min-height: 680px;
+  }
+
+  .brand-story-hero > img {
+    object-position: 62% center;
+  }
+
+  .brand-story-hero-copy {
+    padding: 130px 0 76px;
+  }
+
+  .brand-story-hero-copy::before {
+    top: auto;
+    bottom: 188px;
+    height: 56px;
+  }
+
+  .brand-story-hero-copy h1 {
+    font-size: clamp(40px, 12vw, 58px);
+  }
+
+  .brand-story-hero-copy > p:last-child {
+    font-size: 12px;
+  }
+
+  .brand-story-feature-image,
+  .brand-story-craft-image {
+    min-height: 440px;
+  }
+
+  .brand-story-scroll-frame {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .brand-story-feature-copy,
+  .brand-story-craft-copy {
+    padding: 68px 24px 74px;
+  }
+
+  .brand-story-feature-copy h2,
+  .brand-story-craft-copy h2 {
+    font-size: 40px;
+  }
+
+  .brand-story-origin-image {
+    gap: 10px;
+  }
+
+  .brand-story-origin-image figure:last-child {
+    margin-top: 32px;
+  }
+
+  .brand-story-service-list p {
+    grid-template-columns: 36px 1fr;
+    gap: 8px 12px;
+    align-content: center;
+    padding: 16px 0;
+  }
+
+  .brand-story-service-list small {
+    grid-column: 2;
+  }
+}
 
 /* =========================================================
    Responsive
@@ -2883,18 +3642,7 @@ body.is-locked {
   .reservation-section {
     padding-inline: 24px;
   }
-
-  .collection-editorial-card-main {
-    min-height: 620px;
-  }
-   .collection-editorial-card:not(.collection-editorial-card-main) {
-    min-height: 480px;
-  }
-  .collection-editorial-card {
-    min-height: 500px;
-  }
-
-  .style-panel {
+.style-panel {
     min-height: 580px;
   }
 
@@ -3072,37 +3820,27 @@ body.is-locked {
   }
 
 
-  /* Collection */
-
-  .collection-editorial {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
-
-  .collection-editorial-card-main {
-    grid-column: span 2;
-    grid-row: auto;
-
-    min-height: 620px;
-  }
-  .collection-editorial-card:not(.collection-editorial-card-main) {
-    min-height: 480px;
-  }
-  .collection-editorial-card:nth-child(2),
-  .collection-editorial-card:nth-child(3),
-  .collection-editorial-card:nth-child(4) {
-    grid-column: span 1;
-
-    min-height: 500px;
-  }
-
-
   /* Style */
 
   .style-panel {
     grid-template-columns: 1fr;
 
     min-height: 0;
+  }
+
+  .style-panel.is-reversed .style-panel-image,
+  .style-panel.is-reversed .style-panel-copy {
+    order: initial;
+  }
+
+  .style-panel.is-reversed .style-panel-copy {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+
+  .style-panel.is-reversed .style-panel-copy::before {
+    right: auto;
+    left: 40px;
   }
 
   .style-panel-image {
@@ -3348,6 +4086,12 @@ body.is-locked {
 
     margin-top: 42px;
   }
+
+  .new-bridal-rail-wrap {
+    width: calc(100% + 32px);
+    margin-left: -16px;
+  }
+
    .new-bridal-card-large figure,
   .new-bridal-card:not(.new-bridal-card-large) figure {
     aspect-ratio: 4 / 5;
@@ -3366,34 +4110,6 @@ body.is-locked {
 
   .new-bridal-card .collection-caption h3 {
     font-size: 28px;
-  }
-
-
-  /* Collection */
-
-  .collection-editorial {
-    grid-template-columns: 1fr;
-
-    gap: 14px;
-  }
-
-  .collection-editorial-card-main,
-  .collection-editorial-card:nth-child(2),
-  .collection-editorial-card:nth-child(3),
-  .collection-editorial-card:nth-child(4) {
-    grid-column: auto;
-
-    min-height: 520px;
-  }
-
-  .collection-editorial-caption {
-    left: 20px;
-    right: 20px;
-    bottom: 20px;
-  }
-
-  .collection-editorial-caption h3 {
-    font-size: 36px;
   }
 
 
@@ -3606,515 +4322,1146 @@ body.is-locked {
 }
 
 /* =========================================================
-   01 / BRIDAL COLLECTION
+   GOWN SERIES
    禮服系列
 ========================================================= */
 
-.collection-section {
+.gown-series-section {
   width: 100%;
-  padding: clamp(100px, 11vw, 170px) 0;
+
+  margin: 0;
+
+  padding: 0;
+
   background: #f5f0e9;
+
   color: #302a26;
 }
 
-.collection-wrap {
-  width: min(1320px, calc(100% - 80px));
+
+/* =========================================================
+   01 / INTRO
+   禮服系列介紹區
+========================================================= */
+
+.gown-series-intro-wrap {
+  width: 100%;
+
+  padding:
+    clamp(100px, 10vw, 160px)
+    5vw
+    clamp(110px, 12vw, 180px);
+
+  background: #f5f0e9;
+}
+
+
+.gown-series-intro {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(320px, 500px);
+
+  align-items: center;
+
+  gap: clamp(60px, 9vw, 140px);
+
+  width: min(100%, 1380px);
+
   margin: 0 auto;
 }
 
 
 /* =========================================================
-   SECTION INTRO
+   Intro / 左側文字
 ========================================================= */
 
-.collection-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
-  align-items: end;
-  gap: clamp(50px, 8vw, 120px);
-  margin-bottom: clamp(75px, 9vw, 125px);
+.gown-series-intro-copy {
+  min-width: 0;
+
+  max-width: 620px;
 }
 
 
-/* Section number */
-
-.collection-index {
+.gown-series-index {
   display: flex;
+
   align-items: center;
+
   gap: 16px;
-  margin-bottom: 34px;
+
+  margin-bottom:
+    clamp(50px, 6vw, 80px);
 }
 
-.collection-index span {
+
+.gown-series-index span {
   color: #a4856d;
-  font-size: 9px;
-  font-weight: 600;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
   line-height: 1;
+
   letter-spacing: 0.18em;
 }
 
-.collection-index span + span {
-  color: #7c7067;
-}
 
-.collection-index::after {
-  width: 42px;
-  height: 1px;
+.gown-series-index::after {
   content: "";
-  background: rgba(48, 42, 38, 0.22);
+
+  width: 46px;
+  height: 1px;
+
+  background:
+    rgba(48, 42, 38, 0.22);
 }
 
 
-/* English label */
+/* =========================================================
+   English Eyebrow
+========================================================= */
 
-.collection-eyebrow {
+.gown-series-eyebrow {
   margin: 0 0 18px;
+
   color: #a4856d;
-  font-size: 9px;
+
+  font-size: 12px;
+
   font-weight: 700;
+
   line-height: 1.4;
+
   letter-spacing: 0.28em;
 }
 
 
-/* Main heading */
+/* =========================================================
+   主標題
+========================================================= */
 
-.collection-intro-heading h2 {
+.gown-series-intro-copy h2 {
   margin: 0;
+
   color: #302a26;
+
   font-family:
     "Noto Serif TC",
-    "Noto Serif CJK TC",
     "PingFang TC",
     "Microsoft JhengHei",
     serif;
-  font-size: clamp(52px, 6vw, 82px);
+
+  font-size:
+    clamp(58px, 6vw, 92px);
+
   font-weight: 300;
-  line-height: 1.15;
+
+  line-height: 1.08;
+
   letter-spacing: 0.08em;
 }
 
 
-/* Description */
+/* =========================================================
+   Intro Description
+========================================================= */
 
-.collection-intro-copy {
-  align-self: end;
-  max-width: 380px;
-}
+.gown-series-intro-copy-text {
+  max-width: 500px;
 
-.collection-intro-copy {
-  margin: 0;
+  margin:
+    clamp(34px, 4vw, 54px)
+    0
+    0;
+
   color: #766b62;
-  font-size: 12px;
-  font-weight: 400;
+
+  font-size: 15px;
+
   line-height: 2.15;
-  letter-spacing: 0.05em;
+
+  letter-spacing: 0.04em;
 }
 
 
 /* =========================================================
-   CATEGORY
+   Intro / 右側直式影片
 ========================================================= */
 
-.collection-category {
-  padding-top: clamp(55px, 7vw, 90px);
-  border-top: 1px solid rgba(48, 42, 38, 0.14);
+.gown-series-heading-media {
+  position: relative;
+
+  width: 100%;
+
+  max-width: 500px;
+
+  margin: 0;
+
+  justify-self: end;
+
+  overflow: hidden;
+
+  background: #e5ddd4;
+
+  aspect-ratio: 9 / 16;
 }
 
-.collection-category + .collection-category {
-  margin-top: clamp(90px, 11vw, 150px);
+
+.gown-series-heading-video {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: center;
+
+  background: #e5ddd4;
 }
 
 
 /* =========================================================
-   CATEGORY HEADING
+   02 / CATEGORY BLOCK
+   每一個分類都是獨立背景區塊
 ========================================================= */
 
-.collection-category-heading {
+.gown-series-block {
+  width: 100%;
+
+  padding:
+    clamp(100px, 10vw, 160px)
+    5vw;
+
+  background: #ffffff;
+}
+
+
+.gown-series-block-alt {
+  background: #f7f3ee;
+}
+
+
+.gown-series-block-bespoke {
+  background: var(--color-cream);
+}
+
+
+/* =========================================================
+   Category 內容寬度
+========================================================= */
+
+.gown-series-category {
+  width: min(100%, 1380px);
+
+  margin: 0 auto;
+
+  padding: 0;
+
+  border-top:
+    1px solid
+    rgba(48, 42, 38, 0.16);
+}
+
+
+/* =========================================================
+   Category Heading
+========================================================= */
+
+.gown-series-category-heading {
   display: flex;
+
   align-items: flex-end;
+
   justify-content: space-between;
+
   gap: 30px;
-  margin-bottom: clamp(30px, 4vw, 48px);
+
+  padding-top: 32px;
+
+  margin-bottom:
+    clamp(36px, 4vw, 54px);
 }
 
-.collection-category-number {
-  margin: 0 0 13px;
+
+.gown-series-category-number {
+  margin: 0 0 12px;
+
   color: #a4856d;
+
   font-size: 8px;
+
   font-weight: 700;
+
   line-height: 1.4;
+
   letter-spacing: 0.23em;
 }
 
-.collection-category-heading h3 {
+
+.gown-series-category-heading h3 {
   margin: 0;
+
   color: #302a26;
+
   font-family:
+    "Cormorant Garamond",
     "Noto Serif TC",
-    "Noto Serif CJK TC",
     "PingFang TC",
     "Microsoft JhengHei",
     serif;
-  font-size: clamp(36px, 4vw, 54px);
+
+  font-size:
+    clamp(38px, 4vw, 56px);
+
   font-weight: 300;
-  line-height: 1.25;
+
+  line-height: 1.15;
+
   letter-spacing: 0.08em;
 }
 
 
-/* View all */
+/* =========================================================
+   Category Link
+========================================================= */
 
-.collection-category-link {
+.gown-series-category-link {
   display: inline-flex;
+
   align-items: center;
+
   gap: 14px;
+
   flex-shrink: 0;
+
   padding-bottom: 9px;
-  border-bottom: 1px solid rgba(48, 42, 38, 0.42);
+
+  border-bottom:
+    1px solid
+    rgba(48, 42, 38, 0.42);
+
   color: #302a26;
+
   font-size: 8px;
+
   font-weight: 700;
+
   line-height: 1;
+
   letter-spacing: 0.2em;
+
   text-decoration: none;
+
   transition:
     gap 0.4s cubic-bezier(0.22, 1, 0.36, 1),
     color 0.3s ease;
 }
 
-.collection-category-link span {
+
+.gown-series-category-link span {
   font-size: 14px;
+
   line-height: 1;
 }
 
-.collection-category-link:hover {
+
+.gown-series-category-link:hover {
   gap: 23px;
+
   color: #a4856d;
 }
 
 
 /* =========================================================
-   CARD GRID
+   Cards
+   三張統一尺寸
 ========================================================= */
 
-.collection-cards {
+.gown-series-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2.2vw, 28px);
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    clamp(18px, 2.2vw, 32px);
+
   align-items: start;
 }
 
 
-/* =========================================================
-   禮服系列｜統一卡片尺寸
-========================================================= */
+.gown-series-card {
+  display: block;
 
-.collection-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2.2vw, 28px);
-  align-items: start;
+  min-width: 0;
+
+  color: inherit;
+
+  text-decoration: none;
+
+  transition:
+    transform
+    0.5s
+    cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 
-/* 所有卡片統一比例 */
+.gown-series-card:hover {
+  transform: translateY(-5px);
+}
+.gown-series-card-link {
+  display: block;
 
-.collection-card figure,
-.collection-card-large figure {
-  position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+
+  color: inherit;
+
+  text-decoration: none;
+}
+.gown-series-card-link:focus-visible {
+  outline: 1px solid #a4856d;
+  outline-offset: 6px;
+}
+/* =========================================================
+   Card Figure
+========================================================= */
+
+.gown-series-card-figure {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 2 / 3;
+
   margin: 0;
+
   overflow: hidden;
+
   background: #e8dfd6;
 }
 
 
-/* 所有圖片統一填滿 */
+/* =========================================================
+   Card Image
+========================================================= */
 
-.collection-card img {
+.gown-series-card-image {
   display: block;
+
   width: 100%;
   height: 100%;
+
   object-fit: cover;
-  object-position: center top;
+
+  object-position: center center;
 
   transition:
-    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    transform
+    0.9s
+    cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 
-.collection-card:hover img {
+.gown-series-card:hover
+.gown-series-card-image {
   transform: scale(1.035);
 }
 
 
-/* 所有卡片文字區統一 */
+/* =========================================================
+   Card Meta
+========================================================= */
 
-.collection-card-meta {
+.gown-series-card-meta {
   padding-top: 18px;
 }
 
 
-.collection-card-meta span {
+.gown-series-card-meta span {
   display: block;
+
   margin-bottom: 8px;
+
   color: #a4856d;
+
   font-size: 7px;
+
   font-weight: 700;
+
   line-height: 1.4;
-  letter-spacing: 0.2em;
+
+  letter-spacing: 0.22em;
 }
 
 
-.collection-card-meta h4 {
+.gown-series-card-meta h4 {
   margin: 0;
+
   color: #302a26;
+
   font-family:
     "Noto Serif TC",
-    "Noto Serif CJK TC",
     "PingFang TC",
     "Microsoft JhengHei",
     serif;
-  font-size: clamp(18px, 1.8vw, 24px);
-  font-weight: 300;
-  line-height: 1.4;
-  letter-spacing: 0.07em;
+
+  font-size:
+    clamp(22px, 2vw, 28px);
+
+  font-weight: 400;
+
+  line-height: 1.35;
+
+  letter-spacing: 0.06em;
 }
 
 
 /* =========================================================
-   CARD META
+   Reveal
 ========================================================= */
 
-.collection-card-meta {
-  padding-top: 18px;
-}
-
-.collection-card-meta span {
-  display: block;
-  margin-bottom: 8px;
-  color: #a4856d;
-  font-size: 7px;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.2em;
-}
-
-.collection-card-meta h4 {
-  margin: 0;
-  color: #302a26;
-  font-family:
-    "Noto Serif TC",
-    "Noto Serif CJK TC",
-    "PingFang TC",
-    "Microsoft JhengHei",
-    serif;
-  font-size: clamp(18px, 1.8vw, 24px);
-  font-weight: 300;
-  line-height: 1.4;
-  letter-spacing: 0.07em;
-}
-
-
-/* =========================================================
-   CARD HOVER
-========================================================= */
-
-.collection-card {
-  transition:
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.collection-card:hover {
-  transform: translateY(-4px);
-}
-
-
-/* =========================================================
-   BESPOKE
-========================================================= */
-
-.collection-category-bespoke {
-  padding-bottom: 10px;
-}
-
-
-/* =========================================================
-   REVEAL
-   如果原本 JS 已經有 reveal，這段只負責初始狀態
-========================================================= */
-
-.collection-section .reveal {
+.gown-series-section
+.reveal {
   opacity: 0;
-  transform: translateY(25px);
+
+  transform: translateY(28px);
+
   transition:
     opacity 0.8s ease,
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.8s
+      cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.collection-section .reveal.is-visible {
+
+.gown-series-section
+.reveal.is-visible {
+  opacity: 1;
+
+  transform: translateY(0);
+}
+/*------------------        */
+/* =========================================================
+   Card Index
+   圖片左上角編號
+========================================================= */
+
+.gown-series-card-index {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  z-index: 2;
+
+  padding: 8px 11px;
+
+  background: rgba(48, 42, 38, 0.82);
+
+  color: #f5f0e9;
+
+  font-family:
+    "Cormorant Garamond",
+    "Noto Serif TC",
+    serif;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1;
+  letter-spacing: 0.14em;
+}
+
+
+/* =========================================================
+   Card View Cue
+   hover 才出現的檢視提示
+========================================================= */
+
+.gown-series-card-view {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+
+  z-index: 2;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 14px;
+
+  background: rgba(245, 240, 233, 0.94);
+
+  color: #302a26;
+
+  font-size: 7px;
+  font-weight: 700;
+
+  line-height: 1;
+  letter-spacing: 0.22em;
+
+  opacity: 0;
+
+  transform: translateY(8px);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gown-series-card-view em {
+  font-size: 11px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.gown-series-card-link:hover .gown-series-card-view,
+.gown-series-card-link:focus-visible .gown-series-card-view {
   opacity: 1;
   transform: translateY(0);
 }
 
 
 /* =========================================================
-   TABLET
+   Card Spec
+   標題下的款式標示
 ========================================================= */
 
-@media (max-width: 900px) {
+.gown-series-card-spec {
+  margin: 7px 0 0;
 
-  .collection-wrap {
-    width: min(100% - 48px, 720px);
+  color: #8a7f75;
+
+  font-size: 11px;
+
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+}
+
+
+/* =========================================================
+   Card Meta / 底線收合
+========================================================= */
+
+.gown-series-card-meta h4 {
+  position: relative;
+
+  display: inline-block;
+
+  padding-bottom: 3px;
+}
+
+.gown-series-card-meta h4::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background: currentColor;
+
+  transform: scaleX(0);
+  transform-origin: right center;
+
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gown-series-card-link:hover .gown-series-card-meta h4::after,
+.gown-series-card-link:focus-visible .gown-series-card-meta h4::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+
+/* =========================================================
+   Mobile
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .gown-series-card-index {
+    padding: 6px 9px;
+    font-size: 10px;
   }
 
-  .collection-intro {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .gown-series-card-view {
+    display: none;
   }
 
-  .collection-intro-copy {
-    max-width: 460px;
-  }
-
-  .collection-cards {
-    grid-template-columns:
-      minmax(0, 1.3fr)
-      minmax(0, 0.85fr);
-  }
-
-  /*
-    第三張卡換到下一排
-  */
-  .collection-card:nth-child(3) {
-    grid-column: 2;
-  }
-
-  .collection-card:nth-child(3) figure {
-    aspect-ratio: 4 / 5;
+  .gown-series-card-spec {
+    margin-top: 5px;
+    font-size: 9px;
   }
 
 }
 
 
 /* =========================================================
-   MOBILE
+   Reduced Motion
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gown-series-card-view,
+  .gown-series-card-meta h4::after {
+    transition-duration: 0.01ms;
+  }
+
+}
+/* =========================================================
+   Bridal Scroll View
+   Scroll-driven image pan
+========================================================= */
+
+/* =========================================================
+   BRIDAL SPLIT
+   左文字 / 右照片，照片隨捲動平移
+========================================================= */
+
+/* =========================================================
+   BRIDAL SPLIT
+   左文字 / 右照片，照片隨捲動平移
+========================================================= */
+
+.bridal-split {
+  width: 100%;
+
+  background: #ebebeb;
+}
+
+
+/* ---------- Sticky Stage ---------- */
+
+.bridal-split-stage {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+}
+
+
+/* ---------- 左側文字 ---------- */
+
+.bridal-split-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 64px 24px;
+
+  background: #ebebeb;
+}
+
+.bridal-split-eyebrow {
+  margin: 0 0 22px;
+
+  color: #a4856d;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  line-height: 1.4;
+  letter-spacing: 0.28em;
+}
+
+.bridal-split-copy h2 {
+  margin: 0;
+
+  color: #302a26;
+
+  font-family:
+    "Noto Serif TC",
+    "PingFang TC",
+    "Microsoft JhengHei",
+    serif;
+
+  font-size: clamp(44px, 12vw, 60px);
+  font-weight: 300;
+
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+}
+
+.bridal-split-description {
+  margin: 30px 0 0;
+
+  color: #756b63;
+
+  font-size: 13px;
+
+  line-height: 2.2;
+  letter-spacing: 0.05em;
+}
+
+.bridal-split-index {
+  display: none;
+
+  margin-top: 42px;
+
+  color: #a4856d;
+
+  font-size: 8px;
+  font-weight: 700;
+
+  line-height: 1;
+  letter-spacing: 0.22em;
+}
+
+
+/* ---------- 右側視窗 ---------- */
+
+.bridal-split-frame {
+  order: -1;
+
+  position: relative;
+
+  width: 100%;
+
+  margin: 0;
+
+  overflow: hidden;
+
+  background: #dfe3e6;
+
+  aspect-ratio: 4 / 5;
+}
+
+.bridal-split-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: none;
+
+  margin: 0;
+
+  object-fit: cover;
+  object-position: center top;
+
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+
+  transition: none;
+}
+
+
+/* =========================================================
+   Bridal Split / Tablet　≥ 700px
+   這裡才啟用 sticky
+========================================================= */
+
+@media (min-width: 700px) {
+
+  .bridal-split {
+    /*
+     * 捲動長度
+     * 數值越大，照片移動越慢
+     */
+    min-height: 150vh;
+  }
+
+  .bridal-split-stage {
+    position: sticky;
+    top: 0;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    height: 100vh;
+    min-height: 560px;
+  }
+
+  .bridal-split-copy {
+    padding: 48px clamp(36px, 5vw, 72px);
+  }
+
+  .bridal-split-copy h2 {
+    font-size: clamp(52px, 6vw, 72px);
+  }
+
+  .bridal-split-index {
+    display: inline-block;
+  }
+
+  .bridal-split-frame {
+    order: 0;
+
+    height: 100%;
+
+    aspect-ratio: auto;
+  }
+
+  .bridal-split-image {
+    /* 比視窗高 55%，這段差就是可平移的距離 */
+    height: 155%;
+  }
+
+}
+
+
+/* =========================================================
+   Bridal Split / Desktop　≥ 1000px
+========================================================= */
+
+@media (min-width: 1000px) {
+
+  .bridal-split {
+    min-height: 160vh;
+  }
+
+  .bridal-split-stage {
+    height: 100vh;
+    min-height: 620px;
+  }
+
+  .bridal-split-copy {
+    padding: 48px clamp(56px, 7vw, 110px);
+  }
+
+  .bridal-split-copy h2 {
+    font-size: clamp(64px, 5vw, 86px);
+  }
+
+  .bridal-split-image {
+    height: 165%;
+  }
+
+}
+
+
+/* =========================================================
+   Bridal Split / Reduced Motion
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bridal-split {
+    min-height: auto;
+  }
+
+  .bridal-split-stage {
+    position: relative;
+    height: auto;
+  }
+
+  .bridal-split-image {
+    height: 100%;
+  }
+
+}
+
+/* =========================================================
+   Tablet
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .gown-series-intro-wrap {
+    padding:
+      90px
+      5vw
+      110px;
+  }
+
+
+  .gown-series-intro {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(260px, 380px);
+
+    gap: 50px;
+  }
+
+
+  .gown-series-intro-copy {
+    max-width: 520px;
+  }
+
+
+  .gown-series-intro-copy h2 {
+    font-size:
+      clamp(52px, 7vw, 72px);
+  }
+
+
+  .gown-series-heading-media {
+    max-width: 380px;
+  }
+
+
+  .gown-series-block {
+    padding:
+      90px
+      5vw;
+  }
+
+
+  .gown-series-cards {
+    gap: 16px;
+  }
+
+}
+
+
+/* =========================================================
+   Mobile
 ========================================================= */
 
 @media (max-width: 600px) {
 
-  .collection-section {
-    padding: 85px 0;
+  .gown-series-intro-wrap {
+    padding:
+      76px
+      20px
+      90px;
   }
 
-  .collection-wrap {
-    width: calc(100% - 40px);
-  }
 
-
-  /* Intro */
-
-  .collection-intro {
+  .gown-series-intro {
     display: block;
-    margin-bottom: 70px;
+
+    width: 100%;
   }
 
-  .collection-index {
-    margin-bottom: 28px;
+
+  .gown-series-intro-copy {
+    max-width: none;
   }
 
-  .collection-eyebrow {
+
+  .gown-series-index {
+    margin-bottom: 38px;
+  }
+
+
+  .gown-series-eyebrow {
     margin-bottom: 14px;
+
     font-size: 8px;
   }
 
-  .collection-intro-heading h2 {
-    font-size: 46px;
+
+  .gown-series-intro-copy h2 {
+    font-size:
+      clamp(48px, 13vw, 64px);
+
+    line-height: 1.08;
   }
 
-  .collection-intro-copy {
-    margin-top: 25px;
-    font-size: 11px;
+
+  .gown-series-intro-copy-text {
+    max-width: none;
+
+    margin-top: 28px;
+
+    font-size: 12px;
+
     line-height: 2;
   }
 
 
-  /* Category */
+  .gown-series-heading-media {
+    width: min(100%, 360px);
 
-  .collection-category {
-    padding-top: 45px;
+    margin:
+      48px
+      auto
+      0;
   }
 
-  .collection-category + .collection-category {
-    margin-top: 75px;
+
+  .gown-series-block {
+    padding:
+      76px
+      20px
+      90px;
   }
 
 
-  /* Category heading */
+  .gown-series-category {
+    width: 100%;
+  }
 
-  .collection-category-heading {
+
+  .gown-series-category-heading {
     align-items: flex-end;
-    margin-bottom: 28px;
+
+    gap: 20px;
+
+    margin-bottom: 30px;
   }
 
-  .collection-category-number {
+
+  .gown-series-category-number {
     margin-bottom: 9px;
+
     font-size: 7px;
   }
 
-  .collection-category-heading h3 {
+
+  .gown-series-category-heading h3 {
     font-size: 34px;
   }
 
-  .collection-category-link {
+
+  .gown-series-category-link {
     gap: 9px;
+
     padding-bottom: 7px;
+
     font-size: 7px;
   }
 
-  .collection-category-link span {
+
+  .gown-series-category-link span {
     font-size: 12px;
   }
 
 
-  /* Cards */
-
-  .collection-cards {
+  .gown-series-cards {
     grid-template-columns:
-      minmax(0, 1fr)
-      minmax(0, 1fr);
+      repeat(2, minmax(0, 1fr));
+
     gap: 14px;
   }
 
 
-
-  .collection-card:nth-child(2) figure,
-  .collection-card:nth-child(3) figure {
-    aspect-ratio: 4 / 5;
+  .gown-series-card-figure {
+    aspect-ratio: 2 / 3;
   }
 
 
-  /* Meta */
-
-  .collection-card-meta {
+  .gown-series-card-meta {
     padding-top: 13px;
   }
 
-  .collection-card-meta span {
+
+  .gown-series-card-meta span {
     margin-bottom: 6px;
+
     font-size: 6px;
   }
 
-  .collection-card-meta h4 {
+
+  .gown-series-card-meta h4 {
     font-size: 17px;
   }
 
 
-  /* Hover on touch devices */
-
-  .collection-card:hover {
+  .gown-series-card:hover {
     transform: none;
   }
 
@@ -4122,25 +5469,2154 @@ body.is-locked {
 
 
 /* =========================================================
-   SMALL MOBILE
+   Small Mobile
 ========================================================= */
 
 @media (max-width: 400px) {
 
-  .collection-wrap {
-    width: calc(100% - 30px);
+  .gown-series-intro-wrap {
+    padding:
+      64px
+      16px
+      76px;
   }
 
-  .collection-intro-heading h2 {
-    font-size: 42px;
+
+  .gown-series-block {
+    padding:
+      64px
+      16px
+      76px;
   }
 
-  .collection-category-heading h3 {
+
+  .gown-series-intro-copy h2 {
+    font-size: 46px;
+  }
+
+
+  .gown-series-category-heading h3 {
     font-size: 31px;
   }
 
-  .collection-cards {
+
+  .gown-series-cards {
     gap: 10px;
   }
 
+}
+
+/* Rental Page / restored bespoke sections */
+.rental-page .bespoke-information {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(42px, 7vw, 100px);
+  margin-top: clamp(72px, 9vw, 132px);
+  padding: clamp(54px, 7vw, 96px) clamp(24px, 5vw, 72px);
+  background: var(--color-cream);
+}
+
+.rental-page .bespoke-information-visual {
+  position: relative;
+  align-self: center;
+  min-height: 520px;
+  margin: 0;
+  padding: 0 12% 54px 0;
+}
+
+.rental-page .bespoke-information-visual div {
+  position: relative;
+  width: 82%;
+  height: 430px;
+  overflow: hidden;
+  background: #ddd0c8;
+}
+
+.rental-page .bespoke-information-visual div:nth-child(2) {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  height: 240px;
+  border: 10px solid var(--color-cream);
+}
+
+.rental-page .bespoke-information-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rental-page .bespoke-information-visual figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  color: var(--color-gold);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.rental-page .bespoke-information-copy {
+  min-width: 0;
+}
+
+.rental-page .bespoke-information-heading {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.rental-page .bespoke-information-heading h2,
+.rental-page .bespoke-process-editorial-intro h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 4.8vw, 66px);
+  font-weight: 400;
+  line-height: 1.14;
+}
+
+.rental-page .bespoke-information-heading h2 em,
+.rental-page .bespoke-process-editorial-intro h2 em {
+  font-style: italic;
+}
+
+.rental-page .bespoke-information-content {
+  display: block;
+}
+
+.rental-page .bespoke-information-block {
+  padding-top: 24px;
+}
+
+.rental-page .bespoke-information-block + .bespoke-information-block {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid var(--color-line);
+}
+
+.rental-page .bespoke-information-number {
+  margin: 0 0 12px;
+  color: var(--color-gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.rental-page .bespoke-information-block h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(23px, 2.4vw, 32px);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.rental-page .bespoke-information-block > p:not(.bespoke-information-number):not(.bespoke-information-note),
+.rental-page .bespoke-information-note {
+  max-width: 520px;
+  margin: 18px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 2;
+  letter-spacing: 0.025em;
+}
+
+.rental-page .bespoke-information-note {
+  padding-top: 14px;
+  border-top: 1px solid rgba(168, 135, 93, 0.45);
+  color: var(--color-gold);
+}
+
+.rental-page .bespoke-process-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: clamp(42px, 7vw, 100px);
+  margin-top: clamp(72px, 9vw, 132px);
+  padding: clamp(54px, 7vw, 96px) clamp(24px, 5vw, 72px);
+  border-top: 1px solid var(--color-line);
+  background: var(--color-ivory);
+}
+
+.rental-page .bespoke-process-editorial-intro > p:last-child {
+  max-width: 340px;
+  margin: 22px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.rental-page .bespoke-process-editorial-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: bespoke-step;
+}
+
+.rental-page .bespoke-process-editorial-list li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  padding: 22px 0 26px;
+  border-top: 1px solid var(--color-line);
+  counter-increment: bespoke-step;
+}
+
+.rental-page .bespoke-process-editorial-list li::before {
+  content: "0" counter(bespoke-step);
+  color: var(--color-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.rental-page .bespoke-process-editorial-list strong {
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.rental-page .bespoke-process-editorial-list span {
+  grid-column: 2;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Rental Page / restored page layout */
+.rental-page {
+  --rental-ink: #2b2724;
+  --rental-ivory: #f7f3ee;
+  --rental-surface: #fffdfb;
+  --rental-rose: #ead6d4;
+  --rental-gold: #aa876d;
+  overflow-x: clip;
+  background: var(--rental-ivory);
+}
+
+.rental-hero {
+  display: flex;
+  min-height: min(78svh, 820px);
+  align-items: center;
+  justify-content: center;
+  padding: clamp(120px, 15vw, 190px) 32px;
+  background:
+    linear-gradient(90deg, rgba(15, 14, 13, 0.74), rgba(15, 14, 13, 0.32)),
+    url("./img/NW-BANNER1.png") center / cover no-repeat;
+  text-align: center;
+}
+
+.rental-hero-copy {
+  max-width: 820px;
+}
+
+.rental-hero-copy .eyebrow {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.rental-page .rental-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: clamp(54px, 9vw, 112px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+}
+
+.rental-page .rental-hero h1 em {
+  font-style: italic;
+}
+
+.rental-hero-copy > p:last-child {
+  max-width: 520px;
+  margin: 30px auto 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 2;
+  letter-spacing: 0.08em;
+}
+
+.rental-content {
+  width: var(--page-width);
+  margin-inline: auto;
+  padding-block: clamp(72px, 9vw, 132px);
+  background: var(--rental-ivory);
+}
+
+.rental-content > .section-intro {
+  max-width: 820px;
+  margin-bottom: clamp(42px, 6vw, 72px);
+}
+
+.rental-content > .section-intro h2,
+.rental-bespoke-copy h2,
+.rental-notes h3 {
+  color: var(--rental-ink);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.rental-visual-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  background: var(--rental-ink);
+}
+
+.rental-visual-gallery figure {
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  overflow: hidden;
+  background: #ddd0c8;
+}
+
+.rental-visual-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rental-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(42px, 8vw, 120px);
+  margin-bottom: clamp(84px, 11vw, 150px);
+}
+
+.rental-opening .section-intro {
+  max-width: 520px;
+  margin: 0;
+}
+
+.rental-opening .section-intro h2 {
+  margin: 0;
+  color: var(--rental-ink);
+  font-family: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+  font-size: clamp(42px, 5vw, 70px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: 0.04em;
+}
+
+.rental-page .rental-bespoke-copy h2,
+.rental-page .custom-guide-copy h2,
+.rental-page .custom-process-heading h2,
+.rental-page .rental-notes h3 {
+  font-family: "Noto Serif TC", "Source Han Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+  font-weight: 400;
+}
+
+.rental-page h1,
+.rental-page h2,
+.rental-page h3 {
+  font-family: "Noto Serif TC", "Source Han Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+}
+
+.rental-opening .section-intro h2 em {
+  font-style: italic;
+}
+
+.rental-opening .section-intro > p:last-of-type {
+  max-width: 430px;
+  margin: 28px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 2.05;
+  letter-spacing: 0.035em;
+}
+
+.rental-opening-mark {
+  display: block;
+  margin-top: 38px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(168, 135, 93, 0.5);
+  color: var(--rental-gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.rental-opening .rental-visual-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  grid-template-rows: repeat(2, minmax(220px, 20vw));
+  gap: 8px;
+  padding: 0;
+  background: var(--color-ivory);
+}
+
+.rental-opening .rental-visual-gallery figure {
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.rental-opening .rental-visual-gallery figure:first-child {
+  grid-row: 1 / span 2;
+}
+
+.rental-opening .rental-visual-gallery figure:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.rental-opening .rental-visual-gallery figure:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.rental-opening .rental-visual-gallery img,
+.rental-opening .rental-visual-gallery figure {
+  border: 0;
+}
+
+.rental-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  margin-top: 2px;
+  background: var(--rental-ink);
+}
+
+.rental-plan-card {
+  min-height: 330px;
+  padding: clamp(28px, 4vw, 48px);
+  background: var(--rental-surface);
+}
+
+.rental-plan-card:nth-child(2) {
+  background: var(--rental-rose);
+}
+
+.rental-plan-card:nth-child(3) {
+  background: var(--color-cream);
+}
+
+.rental-plan-card > span {
+  color: var(--rental-gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.rental-plan-card h3 {
+  margin: 28px 0 0;
+  color: var(--rental-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.rental-plan-card p {
+  max-width: 320px;
+  margin: 20px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.rental-plan-card-price {
+  display: block;
+  margin-top: 24px;
+  color: var(--rental-ink);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.rental-plan-card .text-link {
+  display: inline-flex;
+  margin-top: 24px;
+}
+
+.rental-price-reference {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(40px, 8vw, 120px);
+  margin-top: clamp(2px, 0.3vw, 6px);
+  padding: clamp(42px, 5vw, 68px);
+  background: var(--rental-ink);
+  color: var(--rental-ivory);
+}
+
+.rental-price-reference-heading h3 {
+  margin: 0;
+  color: var(--rental-ivory);
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.rental-price-reference-heading > p:last-child {
+  max-width: 340px;
+  margin: 20px 0 0;
+  color: rgba(247, 243, 238, 0.7);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.rental-price-list p {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(247, 243, 238, 0.22);
+  color: rgba(247, 243, 238, 0.72);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rental-price-list strong {
+  flex: 0 0 auto;
+  color: #d8b79c;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.rental-bespoke-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(40px, 8vw, 120px);
+  margin-top: clamp(80px, 10vw, 140px);
+  padding: clamp(48px, 6vw, 78px) clamp(24px, 5vw, 68px);
+  border-top: 1px solid rgba(170, 135, 109, 0.58);
+  background: var(--rental-rose);
+}
+
+.rental-bespoke-copy h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 5vw, 68px);
+  line-height: 1.1;
+}
+
+.rental-bespoke-lead {
+  margin: 26px 0 0;
+  color: var(--rental-ink);
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.rental-bespoke-copy > p:not(.eyebrow):not(.rental-bespoke-lead) {
+  max-width: 430px;
+  margin: 24px 0 0;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.rental-bespoke-copy .text-link {
+  display: inline-flex;
+  margin-top: 30px;
+}
+
+.rental-bespoke-details {
+  border-top: 1px solid rgba(43, 39, 36, 0.28);
+}
+
+.rental-bespoke-process {
+  display: grid;
+  grid-template-columns: 42px 150px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(43, 39, 36, 0.18);
+}
+
+.rental-bespoke-process > span {
+  color: var(--rental-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.rental-bespoke-process strong {
+  color: var(--rental-ink);
+  font-size: 13px;
+}
+
+.rental-bespoke-process p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.rental-bespoke-prices {
+  margin-top: 36px;
+  padding: 26px 28px;
+  background: rgba(255, 253, 251, 0.62);
+}
+
+.rental-bespoke-prices h3 {
+  margin: 0 0 16px;
+  color: var(--rental-ink);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.rental-bespoke-prices p {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.rental-bespoke-prices strong {
+  color: var(--rental-ink);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 400;
+}
+
+/* Rental Page / bespoke reference panel */
+.rental-page .rental-bespoke-section {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(42px, 6vw, 92px);
+  padding: clamp(44px, 6vw, 76px) clamp(28px, 5vw, 72px) 0;
+  background: var(--color-white);
+  border: 1px solid rgba(23, 19, 15, 0.1);
+  box-shadow: 0 24px 60px rgba(23, 19, 15, 0.1);
+}
+
+.rental-page .rental-bespoke-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 0;
+}
+
+.rental-page .rental-bespoke-copy h2 {
+  font-size: clamp(52px, 6vw, 82px);
+  line-height: 1.05;
+}
+
+.rental-page .rental-bespoke-feature-image {
+  position: relative;
+  width: calc(100% + clamp(28px, 5vw, 72px));
+  height: clamp(260px, 29vw, 390px);
+  margin: clamp(44px, 6vw, 76px) 0 0;
+  overflow: hidden;
+  background: #ddd0c8;
+  box-shadow: 0 18px 36px rgba(23, 19, 15, 0.14);
+}
+
+.rental-page .rental-bespoke-feature-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+}
+
+.rental-page .rental-bespoke-feature-image figcaption {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.rental-page .rental-bespoke-details {
+  align-self: start;
+  padding-top: 12px;
+}
+
+.rental-page .rental-bespoke-process {
+  grid-template-columns: 42px minmax(130px, 0.65fr) minmax(0, 1fr);
+  padding: 20px 0;
+  border-bottom-color: rgba(23, 19, 15, 0.14);
+}
+
+.rental-page .rental-bespoke-prices {
+  margin-top: 34px;
+  padding: 28px 30px;
+  background: #f4f0eb;
+  border: 1px solid rgba(23, 19, 15, 0.08);
+  box-shadow: 0 12px 28px rgba(23, 19, 15, 0.08);
+}
+
+.rental-page .rental-bespoke-prices h3 {
+  font-size: 27px;
+}
+
+@media (max-width: 700px) {
+  .rental-page .rental-bespoke-section {
+    padding: 44px 22px 0;
+  }
+
+  .rental-page .rental-bespoke-copy h2 {
+    font-size: clamp(48px, 14vw, 72px);
+  }
+
+  .rental-page .rental-bespoke-feature-image {
+    width: 100%;
+    height: 280px;
+    margin-top: 42px;
+  }
+
+  .rental-page .rental-bespoke-details {
+    margin-top: 46px;
+    padding-bottom: 44px;
+  }
+
+  .rental-page .rental-bespoke-process {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+
+  .rental-page .rental-bespoke-process p {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 701px) {
+  .rental-page .rental-bespoke-process > span,
+  .rental-page .rental-bespoke-process strong,
+  .rental-page .rental-bespoke-prices p > span,
+  .rental-page .rental-bespoke-prices p > strong,
+  .rental-page .custom-process-list strong,
+  .rental-page .rental-notes-steps strong {
+    white-space: nowrap;
+  }
+}
+
+/* =========================================================
+   Homepage Series Direction
+========================================================= */
+
+@media (min-width: 901px) {
+  #style .style-panel.is-reversed .style-panel-image,
+  #style .style-panel.is-reversed .style-panel-copy {
+    order: initial;
+  }
+
+  #style .style-panel.is-reversed .style-panel-image {
+    order: 2;
+  }
+
+  #style .style-panel.is-reversed .style-panel-copy {
+    order: 1;
+  }
+
+  #selected-gowns .style-panel .style-panel-image,
+  #selected-gowns .style-panel .style-panel-copy {
+    order: initial;
+  }
+}
+
+/* Rental Page / custom gallery lightbox */
+.custom-gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  display: grid;
+  place-items: center;
+  padding: 48px 80px 92px;
+  background: radial-gradient(ellipse at center, rgba(36, 29, 22, 0.94) 0%, rgba(14, 11, 9, 0.97) 100%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.custom-gallery-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.custom-gallery-lightbox figure {
+  max-width: min(1100px, 88vw);
+  max-height: 78vh;
+  margin: 0;
+  text-align: center;
+  transform: scale(0.96);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.custom-gallery-lightbox.is-open figure {
+  transform: scale(1);
+}
+
+.custom-gallery-lightbox figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 74vh;
+  width: auto;
+  height: auto;
+  border: 1px solid rgba(246, 241, 234, 0.14);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.3);
+  opacity: 1;
+  transition: opacity 0.32s ease, transform 0.32s ease;
+}
+
+.custom-gallery-lightbox figure img.is-fading {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.custom-gallery-lightbox figcaption {
+  margin-top: 16px;
+  color: rgba(246, 241, 234, 0.6);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+}
+
+.custom-gallery-close,
+.custom-gallery-prev,
+.custom-gallery-next {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(246, 241, 234, 0.32);
+  border-radius: 50%;
+  background: rgba(246, 241, 234, 0.06);
+  color: var(--color-ivory);
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.custom-gallery-close {
+  top: 20px;
+  right: 20px;
+  font-size: 20px;
+}
+
+.custom-gallery-prev,
+.custom-gallery-next {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+}
+
+.custom-gallery-prev {
+  left: 20px;
+}
+
+.custom-gallery-next {
+  right: 20px;
+}
+
+.custom-gallery-close:hover,
+.custom-gallery-close:focus-visible {
+  border-color: var(--color-gold-light);
+  background: rgba(246, 241, 234, 0.14);
+  transform: rotate(90deg);
+}
+
+.custom-gallery-prev:hover,
+.custom-gallery-prev:focus-visible {
+  border-color: var(--color-gold-light);
+  background: rgba(246, 241, 234, 0.14);
+  transform: translateY(-50%) translateX(-3px);
+}
+
+.custom-gallery-next:hover,
+.custom-gallery-next:focus-visible {
+  border-color: var(--color-gold-light);
+  background: rgba(246, 241, 234, 0.14);
+  transform: translateY(-50%) translateX(3px);
+}
+
+.custom-gallery-thumbs {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  display: flex;
+  gap: 10px;
+  max-width: calc(100vw - 120px);
+  transform: translateX(-50%);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.custom-gallery-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-gallery-thumbs button {
+  width: 52px;
+  height: 64px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid rgba(246, 241, 234, 0.28);
+  border-radius: 3px;
+  overflow: hidden;
+  background: transparent;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.custom-gallery-thumbs button:hover {
+  opacity: 0.85;
+}
+
+.custom-gallery-thumbs button.is-active {
+  border-color: var(--color-gold-light);
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.custom-gallery-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 620px) {
+  .custom-gallery-lightbox {
+    padding: 38px 48px 110px;
+  }
+
+  .custom-gallery-lightbox figure {
+    max-width: 100%;
+  }
+
+  .custom-gallery-lightbox figure img {
+    max-height: 68vh;
+  }
+
+  .custom-gallery-prev {
+    left: 12px;
+  }
+
+  .custom-gallery-next {
+    right: 12px;
+  }
+
+  .custom-gallery-thumbs {
+    max-width: calc(100vw - 96px);
+  }
+}
+
+/* Rental Page / bespoke collection gallery */
+.bespoke-gallery {
+  margin-top: clamp(84px, 10vw, 140px);
+  padding-top: clamp(48px, 6vw, 78px);
+  border-top: 1px solid var(--color-line);
+}
+
+.bespoke-gallery-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
+  margin-bottom: 30px;
+}
+
+.bespoke-gallery-intro h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: "Noto Serif TC", "Source Han Serif TC", serif;
+  font-size: clamp(40px, 5vw, 66px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.bespoke-gallery-intro > p:last-child {
+  max-width: 360px;
+  margin: 0 0 4px;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.bespoke-gallery-filter-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.bespoke-gallery-filters {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bespoke-gallery-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.bespoke-gallery-filters label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  flex: 0 0 auto;
+  padding: 10px 0;
+  border-bottom: 1px solid transparent;
+  color: var(--color-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.bespoke-gallery-filters label span {
+  color: var(--color-gold);
+  font-size: 10px;
+}
+
+#bespoke-all:checked ~ .bespoke-gallery-filters label[for="bespoke-all"],
+#bespoke-bridal:checked ~ .bespoke-gallery-filters label[for="bespoke-bridal"],
+#bespoke-evening:checked ~ .bespoke-gallery-filters label[for="bespoke-evening"],
+#bespoke-detail:checked ~ .bespoke-gallery-filters label[for="bespoke-detail"] {
+  border-bottom-color: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.bespoke-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bespoke-gallery-item a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bespoke-gallery-item a:hover,
+.bespoke-gallery-item a:focus-visible {
+  transform: translateY(-6px);
+}
+
+.bespoke-gallery-item figure {
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-cream);
+  box-shadow: 0 18px 40px rgba(23, 19, 15, 0.12);
+  transition: box-shadow 0.4s ease;
+}
+
+.bespoke-gallery-item a:hover figure,
+.bespoke-gallery-item a:focus-visible figure {
+  box-shadow: 0 28px 56px rgba(23, 19, 15, 0.2);
+}
+
+.bespoke-gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--easing-in-out), filter 0.3s ease;
+}
+
+.bespoke-gallery-item a:hover img,
+.bespoke-gallery-item a:focus-visible img {
+  transform: scale(1.04);
+  filter: brightness(0.94);
+}
+
+.bespoke-gallery-item h3 {
+  margin: 14px 0 4px;
+  color: var(--color-ink);
+  font-family: "Noto Serif TC", "Source Han Serif TC", serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.bespoke-gallery-item p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+#bespoke-bridal:checked ~ .bespoke-gallery-grid .bespoke-gallery-item:not(.is-bridal),
+#bespoke-evening:checked ~ .bespoke-gallery-grid .bespoke-gallery-item:not(.is-evening),
+#bespoke-detail:checked ~ .bespoke-gallery-grid .bespoke-gallery-item:not(.is-detail) {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .bespoke-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .bespoke-gallery-intro {
+    display: block;
+  }
+
+  .bespoke-gallery-intro > p:last-child {
+    margin-top: 18px;
+  }
+
+  .bespoke-gallery-filters {
+    gap: 18px;
+  }
+}
+
+.rental-story-banner {
+  position: relative;
+  width: 100vw;
+  height: clamp(300px, 38vw, 480px);
+  min-height: 0;
+  margin-top: clamp(88px, 11vw, 150px);
+  margin-left: calc((var(--page-width) - 100vw) / 2);
+  overflow: hidden;
+  background: var(--rental-ink);
+}
+
+.rental-story-banner > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.rental-story-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(21, 18, 16, 0.34);
+}
+
+.rental-story-banner-copy {
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  left: 24px;
+  max-width: 820px;
+  margin-inline: auto;
+  color: #fff;
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.rental-story-banner-copy h2 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 6vw, 82px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.rental-story-banner-copy > p:last-child {
+  max-width: 460px;
+  margin: 26px auto 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.rental-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(40px, 8vw, 120px);
+  margin-top: 80px;
+  padding: 26px 0 12px;
+  border-top: 1px solid rgba(170, 135, 109, 0.58);
+  background: var(--rental-surface);
+}
+
+.rental-notes h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.2;
+}
+
+.rental-note {
+  margin: 18px 0 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.rental-notes-steps p {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.rental-notes-steps strong {
+  color: var(--rental-gold);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.rental-notes-steps span {
+  color: var(--rental-ink);
+  font-family: var(--font-serif);
+  font-size: 18px;
+}
+
+.rental-notes-steps small {
+  display: block;
+  margin-top: 3px;
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+/* Rental Page / fitting journey panel */
+.rental-page .rental-notes {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  min-height: 620px;
+  gap: clamp(44px, 8vw, 120px);
+  margin-top: clamp(84px, 10vw, 140px);
+  padding: clamp(54px, 7vw, 86px) clamp(28px, 5vw, 72px);
+  border: 1px solid rgba(23, 19, 15, 0.08);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(255, 255, 255, 0.9) 40%,
+      rgba(255, 255, 255, 0.78) 100%
+    ),
+    url("./img/background.png") center / cover no-repeat;
+  box-shadow: 0 24px 60px rgba(23, 19, 15, 0.1);
+}
+
+.rental-page .rental-notes > * {
+  position: relative;
+  z-index: 1;
+}
+
+.rental-page .rental-notes-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  margin-block: auto;
+}
+
+.rental-page .rental-notes-heading h3 {
+  max-width: 460px;
+  margin: 0;
+  color: var(--rental-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.rental-page .rental-notes-heading .eyebrow {
+  color: var(--rental-gold);
+}
+
+.rental-page .rental-notes-heading .rental-note {
+  max-width: 340px;
+  margin-top: 24px;
+  color: var(--color-muted);
+  line-height: 2;
+}
+
+.rental-page .rental-notes-visual {
+  position: relative;
+  width: calc(100% + clamp(28px, 5vw, 72px));
+  height: clamp(260px, 28vw, 390px);
+  margin: auto 0 0;
+  overflow: hidden;
+  background: #ddd0c8;
+}
+
+.rental-page .rental-notes-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rental-page .rental-notes-visual figcaption {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.rental-page .rental-notes-steps {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  padding: 8px 0;
+  margin-block: auto;
+}
+
+.rental-page .rental-notes-steps::before {
+  content: "";
+  position: absolute;
+  top: 38px;
+  bottom: 38px;
+  left: 22px;
+  width: 1px;
+  background: rgba(168, 135, 93, 0.38);
+}
+
+.rental-page .rental-notes-steps p {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.rental-page .rental-notes-steps p:first-child {
+  border-top: 1px solid var(--color-line);
+}
+
+.rental-page .rental-notes-steps strong {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(168, 135, 93, 0.38);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--rental-ink);
+  font-size: 15px;
+}
+
+.rental-page .rental-notes-steps span {
+  padding-top: 8px;
+  color: var(--rental-ink);
+  font-size: 22px;
+}
+
+.rental-page .rental-notes-steps small {
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Rental Page / footer layout */
+.rental-page + .reservation-section + .site-footer,
+.site-footer {
+  width: 100%;
+}
+
+.site-footer .footer-main {
+  grid-template-columns: minmax(240px, 1.45fr) minmax(120px, 0.7fr) minmax(220px, 1fr) minmax(200px, 0.9fr);
+  gap: clamp(28px, 4vw, 64px);
+  padding: 72px 0 58px;
+}
+
+.site-footer .footer-brand-block {
+  min-width: 0;
+}
+
+.site-footer .footer-brand-block .brand-logo {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin-bottom: 26px;
+}
+
+.site-footer .footer-about h2,
+.site-footer .footer-locations h2,
+.site-footer .footer-contact h2 {
+  margin: 0 0 18px;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.site-footer .footer-about p {
+  max-width: 430px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.site-footer .footer-links {
+  gap: 13px;
+}
+
+.site-footer .footer-links a {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.site-footer .footer-locations address {
+  margin: 0;
+  font-style: normal;
+}
+
+.site-footer .footer-locations p,
+.site-footer .footer-contact p {
+  margin: 0 0 10px;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.site-footer .footer-locations p span {
+  display: inline-block;
+  min-width: 54px;
+  margin-right: 8px;
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.site-footer .footer-contact a {
+  margin-top: 0;
+  color: var(--color-gold);
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+}
+
+.site-footer .footer-bottom {
+  padding: 20px 0 24px;
+}
+
+@media (max-width: 900px) {
+  .site-footer .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 44px 32px;
+  }
+}
+
+@media (max-width: 620px) {
+  .site-footer .footer-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 34px;
+    width: calc(100% - 32px);
+    padding: 58px 0 42px;
+  }
+
+  .site-footer .footer-brand-block .brand-logo {
+    width: 132px;
+  }
+
+  .site-footer .footer-bottom {
+    width: calc(100% - 32px);
+    line-height: 1.7;
+  }
+}
+
+/* Custom service editorial blocks */
+.custom-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(48px, 8vw, 120px);
+  max-width: var(--page-width);
+  margin-top: clamp(80px, 10vw, 140px);
+  margin-inline: auto;
+  padding: clamp(52px, 7vw, 96px) clamp(24px, 5vw, 72px);
+}
+
+.custom-guide-definition {
+  background: var(--color-cream);
+}
+
+.custom-guide-details {
+  background: var(--color-ivory);
+}
+
+.custom-guide-visual {
+  position: relative;
+  min-height: 520px;
+  margin: 0;
+  padding: 0 14% 48px 0;
+}
+
+.custom-guide-visual img:first-child {
+  display: block;
+  width: 82%;
+  height: 450px;
+  object-fit: cover;
+}
+
+.custom-guide-visual img:nth-child(2) {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  height: 235px;
+  object-fit: cover;
+  border: 10px solid var(--color-cream);
+}
+
+.custom-guide-visual figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  color: var(--color-gold);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.custom-guide-copy {
+  max-width: 560px;
+}
+
+.custom-guide-copy h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 5vw, 70px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.custom-guide-copy h2 em {
+  font-style: italic;
+}
+
+.custom-guide-copy > p:not(.eyebrow) {
+  max-width: 500px;
+  margin: 26px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 2;
+  letter-spacing: 0.025em;
+}
+
+.custom-price-note {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 24px;
+  max-width: 500px;
+  margin-top: 28px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+}
+
+.custom-price-note span {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 14px;
+}
+
+.custom-price-note strong {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.custom-price-note span {
+  color: var(--color-muted);
+}
+
+.custom-price-note strong {
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.custom-process {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.82fr) minmax(0, 1.18fr);
+  align-items: stretch;
+  gap: clamp(48px, 7vw, 96px);
+  min-height: 680px;
+  margin-top: clamp(80px, 10vw, 140px);
+  padding: clamp(54px, 7vw, 86px) clamp(28px, 6vw, 84px);
+  border: 1px solid rgba(23, 19, 15, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(246, 241, 234, 0.35) 0%,
+      rgba(246, 241, 234, 0.74) 42%,
+      rgba(255, 255, 255, 0.94) 66%,
+      rgba(255, 255, 255, 0.98) 100%
+    ),
+    url("./img/bg01.png") center / cover no-repeat;
+  box-shadow: 0 24px 56px rgba(23, 19, 15, 0.1);
+}
+
+.custom-process > * {
+  position: relative;
+  z-index: 1;
+}
+
+.custom-process-heading h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: "Noto Serif TC", "Cormorant Garamond", serif;
+  font-size: clamp(48px, 5.2vw, 74px);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: 0.12em;
+}
+
+.custom-process-heading {
+  align-self: center;
+  max-width: 450px;
+}
+
+.custom-process-heading::after {
+  content: "Our Process";
+  display: block;
+  margin-top: 18px;
+  color: rgba(168, 135, 93, 0.52);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-style: italic;
+  line-height: 1;
+}
+
+.custom-process-heading > p:last-child {
+  max-width: 330px;
+  margin: 24px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 2.1;
+  letter-spacing: 0.06em;
+}
+
+.custom-process-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  align-self: center;
+  min-height: 480px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: custom-step;
+}
+
+.custom-process-list li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 10px;
+  align-content: start;
+  min-height: 240px;
+  padding: 30px 34px 34px 0;
+  border-top: 1px solid rgba(168, 135, 93, 0.28);
+  counter-increment: custom-step;
+}
+
+.custom-process-list li:nth-child(even) {
+  padding-right: 0;
+  padding-left: 34px;
+  border-left: 1px solid rgba(168, 135, 93, 0.2);
+}
+
+.custom-process-list li:nth-child(n + 3) {
+  border-bottom: 1px solid rgba(168, 135, 93, 0.28);
+}
+
+.custom-process-list li::before {
+  content: "0" counter(custom-step);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin-top: -2px;
+  border: 1px solid rgba(168, 135, 93, 0.42);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--color-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.custom-process-list strong {
+  grid-column: 2;
+  color: var(--color-ink);
+  font-family: "Noto Serif TC", "Cormorant Garamond", serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+}
+
+.custom-process-list span {
+  grid-column: 2;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.035em;
+}
+
+@media (max-width: 700px) {
+  .rental-hero {
+    min-height: 72svh;
+    padding-inline: 20px;
+  }
+
+  .rental-page .rental-hero h1 {
+    font-size: clamp(48px, 14vw, 72px);
+  }
+
+  .rental-content {
+    width: 100%;
+    padding: 72px 16px 90px;
+  }
+
+  .rental-visual-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .rental-visual-gallery figure {
+    aspect-ratio: 4 / 5;
+  }
+
+  .rental-opening {
+    display: block;
+    margin-bottom: 84px;
+  }
+
+  .rental-opening .section-intro {
+    margin-bottom: 42px;
+  }
+
+  .rental-opening .rental-visual-gallery {
+    grid-template-rows: minmax(300px, 92vw) repeat(2, minmax(160px, 46vw));
+  }
+
+  .rental-plan-grid,
+  .rental-price-reference {
+    grid-template-columns: 1fr;
+  }
+
+  .rental-price-reference {
+    padding: 42px 22px;
+  }
+
+  .rental-bespoke-section {
+    display: block;
+    padding-inline: 22px;
+  }
+
+  .custom-guide,
+  .custom-process {
+    display: block;
+    padding: 52px 22px 62px;
+  }
+
+  .custom-price-note {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    max-width: 100%;
+  }
+
+  .custom-price-note span {
+    font-size: 13px;
+  }
+
+  .custom-price-note strong {
+    font-size: 15px;
+  }
+
+  .custom-guide-visual {
+    min-height: 350px;
+    margin-bottom: 42px;
+    padding-right: 10%;
+  }
+
+  .custom-guide-visual img:first-child {
+    width: 84%;
+    height: 300px;
+  }
+
+  .custom-guide-visual img:nth-child(2) {
+    width: 44%;
+    height: 175px;
+    border-width: 7px;
+  }
+
+  .custom-process-list {
+    grid-template-rows: none;
+    margin-top: 42px;
+  }
+
+  .custom-process {
+    min-height: 0;
+    border-radius: 6px;
+    background-position: 18% center;
+  }
+
+  .custom-process-heading h2 {
+    font-size: clamp(42px, 12vw, 62px);
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+  }
+
+  .custom-process-list li {
+    min-height: 190px;
+    padding-right: 16px;
+  }
+
+  .custom-process-list li:nth-child(even) {
+    padding-left: 16px;
+  }
+
+  .custom-process-list {
+    min-height: 0;
+  }
+
+  .rental-bespoke-details {
+    margin-top: 42px;
+  }
+
+  .rental-bespoke-process {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 8px 14px;
+  }
+
+  .rental-bespoke-process p {
+    grid-column: 2;
+  }
+
+  .rental-story-banner {
+    height: 390px;
+    min-height: 0;
+    margin-top: 72px;
+    margin-left: -16px;
+  }
+
+  .rental-notes {
+    display: block;
+    margin-top: 64px;
+    padding: 48px 22px;
+    min-height: 0;
+  }
+
+  .rental-notes-steps {
+    margin-top: 30px;
+  }
+
+
+/* Rental Page / fitting journey background image */
+.rental-page .rental-notes {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.54) 0%,
+      rgba(255, 255, 255, 0.34) 48%,
+      rgba(255, 255, 255, 0.2) 100%
+    ),
+    url("./img/background.png");
+  background-position: center, center;
+  background-repeat: no-repeat;
+  background-size: cover, cover;
+}
+  .rental-page .rental-notes-visual {
+    width: 100%;
+    height: 280px;
+    margin-top: 38px;
+  }
+
+  .rental-page .rental-notes-steps::before {
+    left: 20px;
+  }
+
+  .rental-page .rental-notes-steps p {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .rental-page .rental-notes-steps strong {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 700px) {
+  .rental-page .bespoke-information,
+  .rental-page .bespoke-process-editorial {
+    display: block;
+  }
+
+  .rental-page .bespoke-information-visual {
+    min-height: 350px;
+    margin-bottom: 42px;
+    padding: 0 10% 46px 0;
+  }
+
+  .rental-page .bespoke-information-visual div {
+    width: 84%;
+    height: 300px;
+  }
+
+  .rental-page .bespoke-information-visual div:nth-child(2) {
+    width: 44%;
+    height: 175px;
+    border-width: 7px;
+  }
+
+  .rental-page .bespoke-process-editorial-list {
+    margin-top: 42px;
+  }
+}
+
+/* Rental Page / fitting journey final background */
+.rental-page .rental-notes {
+  background: var(--color-white);
+}
+
+/* Rental Page / bespoke reference composition */
+.rental-page .rental-bespoke-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  align-items: stretch;
+  gap: clamp(48px, 7vw, 104px);
+  min-height: 720px;
+  padding: clamp(58px, 7vw, 92px) clamp(34px, 6vw, 86px) 0;
+  overflow: hidden;
+  border: 1px solid rgba(23, 19, 15, 0.08);
+  border-radius: 8px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(246, 241, 234, 0.68) 0%,
+      rgba(255, 255, 255, 0.9) 56%,
+      rgba(255, 255, 255, 0.98) 100%
+    ),
+    url("./img/bg01.png") center / cover no-repeat;
+  box-shadow: 0 24px 56px rgba(23, 19, 15, 0.1);
+}
+
+.rental-page .rental-bespoke-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding-bottom: 0;
+}
+
+.rental-page .rental-bespoke-copy h2 {
+  margin: 0;
+  color: var(--rental-ink);
+  font-family: "Noto Serif TC", var(--font-serif), serif;
+  font-size: clamp(48px, 5.6vw, 78px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.08em;
+}
+
+.rental-page .rental-bespoke-lead {
+  margin-top: 28px;
+  font-size: clamp(22px, 2.2vw, 30px);
+  letter-spacing: 0.04em;
+}
+
+.rental-page .rental-bespoke-copy > p:not(.eyebrow):not(.rental-bespoke-lead) {
+  max-width: 470px;
+  margin-top: 24px;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 2.05;
+  letter-spacing: 0.04em;
+}
+
+.rental-page .rental-bespoke-copy .text-link {
+  margin-top: 28px;
+}
+
+.rental-page .rental-bespoke-feature-image {
+  position: relative;
+  width: calc(100% + clamp(34px, 6vw, 86px));
+  height: clamp(280px, 29vw, 400px);
+  margin: auto 0 0;
+  overflow: hidden;
+  background: #e6ddd3;
+  box-shadow: 0 -12px 30px rgba(23, 19, 15, 0.05);
+}
+
+.rental-page .rental-bespoke-feature-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rental-page .rental-bespoke-feature-image figcaption {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.rental-page .rental-bespoke-details {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding-top: 0;
+}
+
+.rental-page .rental-bespoke-process {
+  grid-template-columns: 52px minmax(130px, 0.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  min-height: 92px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(23, 19, 15, 0.16);
+  border-bottom: 0;
+}
+
+.rental-page .rental-bespoke-process:last-of-type {
+  border-bottom: 1px solid rgba(23, 19, 15, 0.16);
+}
+
+.rental-page .rental-bespoke-process > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(168, 135, 93, 0.42);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--rental-gold);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.rental-page .rental-bespoke-process strong {
+  color: var(--rental-ink);
+  font-family: "Noto Serif TC", var(--font-serif), serif;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.rental-page .rental-bespoke-process p {
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.025em;
+}
+
+.rental-page .rental-bespoke-prices {
+  margin-top: 32px;
+  padding: 28px 30px;
+  border: 1px solid rgba(23, 19, 15, 0.1);
+  background: rgba(246, 241, 234, 0.72);
+  box-shadow: 0 14px 30px rgba(23, 19, 15, 0.07);
+}
+
+.rental-page .rental-bespoke-prices h3 {
+  margin-bottom: 18px;
+  font-family: "Noto Serif TC", var(--font-serif), serif;
+  font-size: 25px;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 700px) {
+  .rental-page .rental-bespoke-section {
+    display: block;
+    min-height: 0;
+    padding: 48px 22px 0;
+  }
+
+  .rental-page .rental-bespoke-feature-image {
+    width: 100%;
+    height: 280px;
+    margin-top: 42px;
+  }
+
+  .rental-page .rental-bespoke-details {
+    margin-top: 46px;
+    padding-bottom: 48px;
+  }
+
+  .rental-page .rental-bespoke-process {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px 14px;
+  }
+
+  .rental-page .rental-bespoke-process p {
+    grid-column: 2;
+  }
+}
+
+.rental-page .rental-notes-steps {
+  background: transparent;
+}
+
+/* Rental Page / fitting journey final panel */
+.rental-page .rental-notes {
+  align-items: center;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(255, 255, 255, 0.54) 46%,
+      rgba(255, 255, 255, 0.38) 100%
+    ),
+    url("./img/background.png") center / cover no-repeat;
+}
+
+.rental-page .rental-notes-heading,
+.rental-page .rental-notes-steps {
+  align-self: center;
+}
+
+.rental-page .rental-notes-heading {
+  justify-content: center;
+}
+
+@media (min-width: 701px) {
+  .rental-page .rental-bespoke-process > span,
+  .rental-page .rental-bespoke-process strong,
+  .rental-page .rental-bespoke-prices p > span,
+  .rental-page .rental-bespoke-prices p > strong,
+  .rental-page .custom-process-list strong,
+  .rental-page .rental-notes-steps strong {
+    white-space: nowrap;
+  }
 }
